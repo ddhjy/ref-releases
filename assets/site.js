@@ -147,7 +147,7 @@
         rows: ["选框 · 输入框 “components” · ~/Projects/ledger/src/components · 访达", "选框 · 按钮 “新建发票”", "选框 · UIButton “新建” · 模拟器", "区域", "箭头", "文字"],
         cardHint: "按住空格可复制",
         cards: [
-          ["输入框", [["名称", "components"], ["路径", "/Users/kai/Projects/ledger/src/components", 1], ["尺寸", "82×21 pt", 1], ["应用", "com.apple.finder", 1]]],
+          ["输入框", [["名称", "components"], ["路径", "/Users/kai/Projects/ledger/src/components", 1], ["尺寸", "82×17 pt", 1], ["应用", "com.apple.finder", 1]]],
           ["按钮", [["名称", "新建发票"], ["组件", "Toolbar", 1], ["源码", "src/components/Toolbar.tsx:18", 1], ["选择器", "button.primary", 1], ["尺寸", "112×32", 1],
             ["字体", "13px Inter 600", 1], ["颜色", "#FFFFFF", 1], ["背景", "#0D44E8", 1], ["页面", "http://localhost:3100/invoices", 1], ["应用", "com.apple.Safari", 1]]],
           ["UIButton", [["名称", "新建"], ["类", "PillButton", 1], ["属性", "InvoiceListViewController.addButton", 1], ["Frame", "(296, 62) 80×44 pt", 1],
@@ -162,7 +162,7 @@
         rows: ["Framed element · text field “components” · ~/Projects/ledger/src/components · Finder", "Framed element · button “New invoice”", "Framed element · UIButton “New” · Simulator", "Region", "Arrow", "Text"],
         cardHint: "Hold Space to copy",
         cards: [
-          ["Text field", [["Name", "components"], ["Path", "/Users/kai/Projects/ledger/src/components", 1], ["Size", "82×21 pt", 1], ["App", "com.apple.finder", 1]]],
+          ["Text field", [["Name", "components"], ["Path", "/Users/kai/Projects/ledger/src/components", 1], ["Size", "82×17 pt", 1], ["App", "com.apple.finder", 1]]],
           ["Button", [["Name", "New invoice"], ["Component", "Toolbar", 1], ["Source", "src/components/Toolbar.tsx:18", 1], ["Selector", "button.primary", 1], ["Size", "124×32", 1],
             ["Font", "13px Inter 600", 1], ["Color", "#FFFFFF", 1], ["Background", "#0D44E8", 1], ["Page", "http://localhost:3100/invoices", 1], ["App", "com.apple.Safari", 1]]],
           ["UIButton", [["Name", "New"], ["Class", "PillButton", 1], ["Property", "InvoiceListViewController.addButton", 1], ["Frame", "(296, 62) 80×44 pt", 1],
