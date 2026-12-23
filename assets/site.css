@@ -9,46 +9,41 @@
   --bg: #ffffff;
   --bg-2: #f5f5f7;
   --bg-3: #ececef;
-  --card: #ffffff;
+
   --ink: #1d1d1f;
   --ink-2: #606065;
   --ink-3: #6a6a6f; /* tertiary text; ≥4.5:1 on every surface incl. --bg-3 and --red-tint */
   --hair: rgba(0, 0, 0, 0.08);
   --hair-2: rgba(0, 0, 0, 0.14);
   --red: #ff3b30;
-  --red-text: #cc2b22; /* the marker red, darkened to read as text on paper (5.3:1) */
+ /* the marker red, darkened to read as text on paper (5.3:1) */
   --red-tint: rgba(255, 59, 48, 0.08);
-  --orange: #ff9500;
+
   --blue: #007aff;
-  --blue-fill: #0071e3; /* filled blue controls with white text (4.7:1); --blue stays for rings */
-  --green: #34c759;
+ /* filled blue controls with white text (4.7:1); --blue stays for rings */
+
   --primary: #1d1d1f;
   --primary-ink: #ffffff;
   --primary-hover: #000000;
   --legend-bg: #1c1c1e;
-  --legend-ink: #f5f5f7;
-  --legend-ink-2: #a1a1a6;
+
   --header-bg: rgba(255, 255, 255, 0.72);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05), 0 2px 8px rgba(0, 0, 0, 0.04);
+
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 16px 40px -12px rgba(0, 0, 0, 0.12);
-  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.06), 0 40px 80px -24px rgba(0, 0, 0, 0.22);
   --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.08), 0 36px 72px -18px rgba(0, 0, 0, 0.28), 0 96px 160px -40px rgba(0, 0, 0, 0.28);
   --scrim: rgba(255, 255, 255, 0.8);
-  --kbd-bg: #ffffff;
-  --kbd-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.06);
 
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   --r-sm: 8px;
-  --r: 12px;
-  --r-lg: 20px;
+  --r-lg: 16px;
   --w: 1200px;
-  /* The hero's picture keeps the page's own edges: the header above it and every section below
-     line up with it. */
-  --w-wide: var(--w);
+  /* The first column of a block whose heading stands beside its text. */
+  --side: 220px;
+  --col: 32px;
   --gutter: 24px;
-  --section: 112px;
+  --section: 96px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -56,7 +51,7 @@
     --bg: #161617;
     --bg-2: #1c1c1e;
     --bg-3: #2a2a2d;
-    --card: #232325;
+
     --ink: #f5f5f7;
     --ink-2: #a1a1a6;
     --ink-3: #98989d;
@@ -64,22 +59,18 @@
     --hair-2: rgba(255, 255, 255, 0.18);
     --red-tint: rgba(255, 69, 58, 0.14);
     --red: #ff453a;
-    --red-text: #ff453a;
-    --orange: #ff9f0a;
+
     --blue: #0a84ff;
-    --green: #30d158;
+
     --primary: #f5f5f7;
     --primary-ink: #1d1d1f;
     --primary-hover: #ffffff;
     --header-bg: rgba(22, 22, 23, 0.72);
     --legend-bg: #0e0e10;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -12px rgba(0, 0, 0, 0.5);
-    --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.4), 0 40px 80px -24px rgba(0, 0, 0, 0.7);
     --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.5), 0 36px 72px -18px rgba(0, 0, 0, 0.7), 0 96px 160px -40px rgba(0, 0, 0, 0.6);
     --scrim: rgba(22, 22, 23, 0.82);
-    --kbd-bg: #2c2c2e;
-    --kbd-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.5), 0 1px 1px rgba(0, 0, 0, 0.3);
   }
 }
 
@@ -120,7 +111,7 @@ strong, b { font-weight: 600; }
 blockquote { margin: 0; }
 table { border-collapse: collapse; }
 
-:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 :focus:not(:focus-visible) { outline: none; }
 
 .skip {
@@ -130,50 +121,31 @@ table { border-collapse: collapse; }
 }
 .skip:focus { top: 16px; }
 
-.sr-live, .sr-only {
+.sr-live {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
 .container { width: 100%; max-width: calc(var(--w) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
-.container-wide { width: 100%; max-width: calc(var(--w-wide) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
-.container.narrow { max-width: calc(760px + var(--gutter) * 2); }
 
 /* ---------- Controls ---------- */
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  height: 48px; padding: 0 22px; border: 0; border-radius: 14px;
+  height: 44px; padding: 0 20px; border: 0; border-radius: 12px;
   font-size: 16px; font-weight: 600; letter-spacing: 0.005em; white-space: nowrap;
   cursor: pointer; user-select: none; -webkit-user-select: none;
-  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 0.15s ease;
 }
-.btn:active { transform: translateY(1px); }
-.btn .i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-.btn-primary {
-  background: var(--primary); color: var(--primary-ink);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
+.btn-primary { background: var(--primary); color: var(--primary-ink); }
 .btn-primary:hover { background: var(--primary-hover); }
-.btn-secondary {
-  background: var(--card); color: var(--ink);
-  box-shadow: 0 0 0 1px var(--hair-2), var(--shadow-sm);
-}
-.btn-secondary:hover { box-shadow: 0 0 0 1px var(--ink-3), var(--shadow-sm); }
-.btn-contrast { background: #ffffff; color: #1d1d1f; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); }
-.btn-contrast:hover { background: #f5f5f7; }
-/* The header's one button: a pill, like the hero's own controls, and no taller than the brand
-   mark beside it — a finger gets the old height back. */
-.btn-sm { height: 32px; padding: 0 16px; border-radius: 999px; font-size: 14px; }
+.btn-quiet { background: var(--bg-2); color: var(--ink); }
+.btn-quiet:hover { background: var(--bg-3); }
+/* The header's button is no taller than the brand mark beside it; a finger gets more. */
+.btn-sm { height: 32px; padding: 0 14px; border-radius: 9px; font-size: 14px; }
 @media (pointer: coarse) { .btn-sm { height: 36px; } }
-.btn-lg { height: 52px; padding: 0 24px; font-size: 17px; border-radius: 15px; }
 
 .copy { position: relative; }
-.copy code { font-size: 15px; font-weight: 500; }
-.copy .i-done { display: none; }
-.copy.copied .i-copy { display: none; }
-.copy.copied .i-done { display: block; color: var(--green); }
-/* The icon swap alone is easy to miss: a word says it too. */
 .copy .copy-done { display: none; }
 .copy.copied .copy-idle { display: none; }
 .copy.copied .copy-done { display: inline; }
@@ -185,7 +157,7 @@ table { border-collapse: collapse; }
 
 kbd {
   display: inline-block; min-width: 1.6em; padding: 0.05em 0.45em; margin: 0 0.05em;
-  border-radius: 6px; background: var(--kbd-bg); box-shadow: 0 0 0 1px var(--hair-2), var(--kbd-shadow);
+  border-radius: 5px; box-shadow: inset 0 0 0 1px var(--hair-2);
   font-family: var(--font); font-size: 0.86em; font-weight: 500; line-height: 1.5; text-align: center;
   font-variant-numeric: tabular-nums; color: var(--ink); vertical-align: 0.06em;
 }
@@ -231,48 +203,34 @@ p code, td code, li code, h3 code { padding: 0.1em 0.4em; border-radius: 5px; ba
 
 /* ---------- Hero ---------- */
 
-.hero { padding: 48px 0 24px; }
-/* The image Ref copies sits right under the download, so the first screen shows the product. */
-.hero .container-wide { margin-top: 48px; }
-.hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.hero h1 {
-  margin: 0; max-width: 20ch;
-  font-size: 68px; line-height: 1.16; letter-spacing: -0.015em; font-weight: 600;
-}
+.hero { padding: 56px 0 var(--section); }
+/* The words on the left, the download on the right, and the image Ref copies right under them,
+   so the first screen shows the product. */
+.hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 64px; align-items: end; }
+.hero h1 { grid-column: 1 / -1; font-size: 64px; line-height: 1.16; letter-spacing: -0.015em; }
+.hero-lede { max-width: 38em; margin-top: 24px; font-size: 19px; line-height: 1.65; color: var(--ink-2); text-wrap: pretty; }
+.hero-get { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.hero-get p { font-size: 13px; line-height: 1.5; color: var(--ink-3); white-space: nowrap; }
+.hero .demo { margin-top: 40px; }
 /* The headline carries a mark the way the app draws one, without its number: a square ring
    outside the words, over the marker's tint. */
 .mark {
-  display: inline-block; margin: 0 0.1em; padding: 0 0.1em; line-height: 1.1;
+  display: inline-block; margin: 0 0.1em 0 0.045em; padding: 0 0.1em; line-height: 1.1;
   outline: 0.045em solid var(--red); background: var(--red-tint);
 }
-/* The two things the page is about, each a step down to the section that shows it. */
-.lede-2 { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 32px; }
-.lede-2 a {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 14px 6px 16px; border-radius: 999px;
-  background: var(--bg-2); box-shadow: 0 0 0 1px var(--hair); font-size: 14.5px; line-height: 1.4; color: var(--ink-2); text-align: left; text-decoration: none;
-  transition: box-shadow 0.15s ease, color 0.15s ease;
-}
-.lede-2 a:hover { color: var(--ink); box-shadow: 0 0 0 1px var(--hair-2); }
-.lede-2 b { color: var(--ink); font-size: 16px; white-space: nowrap; }
-/* Where a line has to wrap, in two even halves rather than one word left over — and in
-   Chinese at the punctuation, not through a word. */
-.lede-2 span { text-wrap: balance; }
-:lang(zh) .lede-2 span { word-break: keep-all; overflow-wrap: break-word; }
-.lede-2 a::after { content: ""; flex: none; width: 7px; height: 7px; margin: 0 2px 0 -2px; border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3); transform: rotate(-45deg); }
-.cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
 /* Shown by site.js when the visitor is not on a Mac, or on a macOS too old for Ref: the download would be of no use there. */
 .notice {
-  max-width: 36em; margin-top: 16px; padding: 10px 16px; border-radius: 12px;
-  background: var(--bg-2); box-shadow: 0 0 0 1px var(--hair); font-size: 14px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty;
+  grid-column: 1 / -1; margin-top: 24px; padding: 12px 16px; border-radius: 10px;
+  background: var(--bg-2); font-size: 14px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty;
 }
 .notice[hidden] { display: none; }
 
 /* ---------- Demo (the output image) ---------- */
 
-.demo { container-type: inline-size; margin: 0 auto; max-width: var(--w-wide); }
+.demo { container-type: inline-size; margin: 0; }
 .demo-frame {
   position: relative; border-radius: var(--r-lg); overflow: hidden;
-  box-shadow: var(--shadow-lg), 0 0 0 1px var(--hair);
+  box-shadow: var(--shadow), 0 0 0 1px var(--hair);
   background: var(--legend-bg);
 }
 /* The screen in the picture is a 1440×900-point macOS desktop. It is drawn at one CSS pixel
@@ -568,65 +526,42 @@ p code, td code, li code, h3 code { padding: 0.1em 0.4em; border-radius: 5px; ba
 .mk-text b { left: 0; top: 0; transform: none; }
 
 /* Legend band, as Composer draws it: 32 px type on 48 px lines with 26 px of padding at 2880 px
-   wide, the heading in the marker color, each number as the badge the image carries. */
+   wide. The overall request opens with a capsule in the marker color, every number is the badge
+   the image carries, and the tree that hangs a note's lines from its badge is ruled, not typed. */
 .demo-legend {
+  --rule: rgba(255, 255, 255, 0.34);
   padding: 0.9cqw; margin: 0;
   background: #1c1c1e; color: #fff;
   font: 400 max(10px, 1.111cqw)/1.5 var(--mono);
   white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2;
 }
-/* A line too long for the band continues indented under its text, the way the app draws it. */
-.demo-legend { text-indent: 6ch hanging each-line; }
+.demo-legend .ll { display: block; position: relative; }
+.demo-legend .ll[data-n="0"] { font-weight: 600; }
+.demo-legend em {
+  display: inline-block; height: 1.4em; margin: -0.2em 0; padding: 0 0.65em; border-radius: 0.7em; vertical-align: -0.12em;
+  background: #ff3b30; color: #fff; font: 700 0.85em/1.4 var(--font); font-style: normal;
+}
+.demo-legend .it { padding-left: 6ch; font-weight: 600; }
+.demo-legend .it > .lb { margin-left: -2.7ch; }
+/* The trunk down every note, ending at the last one's badge; a stub to each badge; and a hook
+   from under the badge to what Ref read. */
+.demo-legend .it::before { content: ""; position: absolute; left: 0.6ch; top: 0; bottom: 0; width: 1.7ch; border-left: 1px solid var(--rule); }
+.demo-legend .it.last::before { bottom: auto; height: 0.75em; }
+.demo-legend .it::after { content: ""; position: absolute; left: 0.6ch; top: 0.75em; width: 1.7ch; border-top: 1px solid var(--rule); }
 /* What Ref wrote under a note, fainter than the note: the footer's white at 72%. */
-.demo-legend s { text-decoration: none; color: #c0c0c0; }
-.demo-legend .ll { display: inline; }
-.demo-legend em { font-style: normal; color: #ff3b30; }
+.demo-legend s { display: block; position: relative; text-decoration: none; font-weight: 400; color: #c0c0c0; }
+.demo-legend s::before { content: ""; position: absolute; left: -1.66ch; top: 0; width: 1.1ch; height: 0.75em; border: solid var(--rule); border-width: 0 0 1px 1px; }
 /* The badge as the legend carries it; the same glyph stands for a mark wherever the page refers to one. */
 .lb {
   position: relative; display: inline-block; width: 1.25em; height: 1.25em; margin: -0.2em 0; vertical-align: -0.045em;
-  border-radius: 50%; background: #ff3b30; color: transparent; font-style: normal; text-indent: 0; overflow: hidden;
-  transition: scale 0.15s ease;
+  border-radius: 50%; background: #ff3b30; color: transparent; font-style: normal; overflow: hidden;
 }
 .lb::after {
   content: attr(data-n); position: absolute; inset: 0; display: grid; place-items: center;
   color: #fff; font: 700 0.75em/1 var(--font);
 }
 .demo-legend .sig { color: #c0c0c0; }
-.demo-caption { margin: 0; padding: 18px 24px 0; text-align: center; font-size: 14px; color: var(--ink-3); text-wrap: pretty; }
-:lang(zh) .demo-caption { word-break: keep-all; overflow-wrap: break-word; }
-
-/* Not part of the image: two notes on the finished picture's legend, each tied to the lines that
-   show what sets it apart from an ordinary screenshot — a number the legend repeats, the lines
-   Ref read. The third thing, that a click is all a mark takes, is the play button's to show, so
-   the screen carries nothing but that button. The notes are laid out in the picture's own
-   units, so they only show where the legend is still drawn to scale (its type stops shrinking at
-   10px, a 900px picture), and they step aside while the capture plays. */
-.demo-guides { position: absolute; inset: 0; z-index: 10; pointer-events: none; transition: opacity 0.25s, visibility 0.25s; }
-.demo.animate:not(.done) .demo-guides { opacity: 0; visibility: hidden; }
-@container (max-width: 899px) { .demo-guides { display: none; } }
-.dg {
-  position: absolute; display: inline-flex; align-items: center; gap: 0.62em; height: 2.3em; padding: 0 1em; border-radius: 999px;
-  color: #fff; font: 600 clamp(11px, 1.02cqw, 13px)/1 var(--font); white-space: nowrap;
-}
-.dg span { font-weight: 500; color: rgba(255, 255, 255, 0.72); }
-.dg i { width: 1px; height: 1.1em; background: rgba(255, 255, 255, 0.28); }
-.dg b { display: grid; place-items: center; width: 1.45em; height: 1.45em; margin: 0 -0.1em; border-radius: 50%; background: #ff3b30; font: 700 0.8em/1 var(--font); font-variant-numeric: tabular-nums; }
-.dg::before, .dg::after { content: ""; position: absolute; }
-/* On the legend band, whose lines are 1.6667cqw tall under 0.9cqw of padding below the 62.5cqw
-   screen: --line counts lines from the top, --x is where the note starts. A note is taller than
-   a line, so it starts clear of the text on the lines above and below its own, and a rule runs
-   back along its line to --from, just past where that line's text ends. */
-.dg-num, .dg-read { --row: 1.6667cqw; --band: calc(62.5cqw + 0.9cqw); background: #3a3a3c; transform: translateY(-50%); }
-.dg-num { left: var(--x); top: calc(var(--band) + (var(--line) + 0.5) * var(--row)); }
-.dg-num::before { right: 100%; top: 50%; width: calc(var(--x) - var(--from)); height: 1px; background: rgba(255, 255, 255, 0.5); }
-.dg-num::after { right: calc(100% + var(--x) - var(--from)); top: 50%; width: 5px; height: 5px; margin: -2px -2.5px 0 0; border-radius: 50%; background: rgba(255, 255, 255, 0.75); }
-/* A bracket down the lines it speaks for, --lines of them from --line. */
-.dg-read { left: calc(var(--x) + 1.7cqw); top: calc(var(--band) + (var(--line) + var(--lines) / 2) * var(--row)); }
-.dg-read::before {
-  right: calc(100% + 0.9cqw); top: 50%; width: 0.7cqw; height: calc(var(--lines) * var(--row) - 0.5cqw); transform: translateY(-50%);
-  border: 1px solid rgba(255, 255, 255, 0.5); border-left: 0;
-}
-.dg-read::after { right: 100%; top: 50%; width: 0.9cqw; height: 1px; background: rgba(255, 255, 255, 0.5); }
+.demo-caption { padding-top: 14px; font-size: 14px; color: var(--ink-3); text-wrap: pretty; }
 
 /* The hero rests on the finished image; its button plays the capture that made it:
    the hotkey, each pick, the panel filling in, ⌘↩, and the image again. site.js adds
@@ -642,7 +577,7 @@ p code, td code, li code, h3 code { padding: 0.1em 0.4em; border-radius: 5px; ba
   border-radius: var(--r-lg);
 }
 .demo.animate::before {
-  box-shadow: var(--shadow-lg), 0 0 0 1px var(--hair);
+  box-shadow: var(--shadow), 0 0 0 1px var(--hair);
   transition: bottom 0.7s cubic-bezier(0.3, 0.7, 0.2, 1), opacity var(--lift-time) var(--lift-ease);
 }
 .demo.animate .demo-frame { box-shadow: none; }
@@ -854,14 +789,16 @@ html.demo-lock { overflow: hidden; }
 .d-toast i { position: relative; width: calc(15 * var(--pt)); height: calc(15 * var(--pt)); border-radius: 50%; background: #34c759; }
 .d-toast i::after { content: ""; position: absolute; left: calc(5.2 * var(--pt)); top: calc(2.8 * var(--pt)); width: calc(3.4 * var(--pt)); height: calc(6.6 * var(--pt)); border-right: calc(1.6 * var(--pt)) solid #fff; border-bottom: calc(1.6 * var(--pt)) solid #fff; transform: rotate(45deg); }
 
-
 /* ---------- Sections ---------- */
 
-.section { padding: var(--section) 0; }
-.section-alt { background: var(--bg-2); }
-.section-head { max-width: 760px; margin-bottom: 56px; }
-.section-lede { margin-top: 16px; font-size: 19px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
-.section-lede strong { color: var(--ink); font-weight: 600; }
+/* One paper from top to bottom; a hairline as wide as the text says where a section starts. */
+.section { padding-bottom: var(--section); }
+.section::before { content: ""; display: block; width: calc(100% - var(--gutter) * 2); max-width: var(--w); height: 1px; margin: 0 auto calc(var(--section) * 0.75); background: var(--hair); }
+.section-head { max-width: 760px; margin-bottom: 48px; }
+.section-lede { font-size: 19px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+.section-head .section-lede { margin-top: 14px; }
+/* A heading beside its text. */
+.side { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); column-gap: var(--col); align-items: start; }
 
 /* ---------- Pieces of the picture ---------- */
 
@@ -911,39 +848,16 @@ html.demo-lock { overflow: hidden; }
    give it, as a badge in the hint's gray. */
 .mk-frame.next b { background: rgba(0, 0, 0, 0.26); }
 
-/* ---------- Faster ---------- */
+/* ---------- Marking ---------- */
 
-/* The same window twice: under an ordinary screenshot tool, with a box being dragged out by
-   hand, and under Ref, where the highlight has snapped to the button and two marks are already
-   numbered. The captions count the steps each takes. */
-.vs2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.vs2-item {
-  display: flex; flex-direction: column; margin: 0; border-radius: var(--r-lg); overflow: hidden;
-  background: var(--card); box-shadow: 0 0 0 1px var(--hair);
-}
-/* Where one caption runs to a second line, the other grows with it, so the two windows stay level. */
-.vs2-item figcaption { flex: 1 0 auto; display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 10px 16px; padding: 20px 24px; }
-/* The verdict first, as the caption's ground above each window: red over the ordinary tool,
-   green over Ref. */
-.vs2-item figcaption { background: var(--red-tint); }
-.vs2-item.is-ref figcaption { background: color-mix(in srgb, var(--green) 14%, transparent); }
-.vs2-item:not(.is-ref) .chips li { background: var(--card); }
-.vs2-item figcaption b { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; }
-/* Which of the two to take, before a word is read: a red cross, a green tick. Drawn, not written. */
-.vs2-item figcaption b::before, .say-tag::before {
-  content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%;
-  background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6.6 6.6l6.8 6.8m0-6.8l-6.8 6.8' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% no-repeat;
-}
-.vs2-item.is-ref figcaption b::before, .say-after .say-tag::before {
-  background-color: var(--green);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.8 10.4l2.9 2.9 5.6-6.3' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.chips li { position: relative; padding: 4px 10px; border-radius: 999px; background: var(--bg-2); font-size: 13px; line-height: 1.4; color: var(--ink-2); white-space: nowrap; }
-/* The arrow trails its step, so a wrapped row ends on one rather than starting with it. */
-.chips li:not(:last-child) { margin-right: 16px; }
-.chips li:not(:last-child)::after { content: "›"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: var(--ink-3); }
-.is-ref .chips li { background: var(--ink); color: var(--bg); font-weight: 500; }
+/* The same window twice: under Ref, where the highlight has snapped to the button and two marks
+   are already numbered, and under an ordinary screenshot tool, with a box being dragged out by
+   hand. The captions count the steps each takes. */
+.vs2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col) 24px; }
+.vs2 figure { margin: 0; }
+.vs2 .shot { border-radius: 12px; }
+.vs2 figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.vs2 figcaption b { margin-right: 0.75em; color: var(--ink); }
 
 /* The hero's Safari window on the hero's wallpaper, cut off at the bottom: 640 points wide in
    a scene of 696 × 464, which at the width of these figures is the size it has in the hero.
@@ -983,72 +897,22 @@ html.demo-lock { overflow: hidden; }
 .pt.on { background: #007aff; color: #fff; }
 .pt svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
-.card {
-  display: flex; flex-direction: column; gap: 10px;
-  padding: 28px; border-radius: var(--r-lg); background: var(--bg-2);
-}
-/* Cards that hold a picture in a tinted well keep a paper face on either background. */
-.section-alt .card, .details .card { background: var(--card); box-shadow: 0 0 0 1px var(--hair); }
-.card h3 { font-size: 19px; }
-.card > p { color: var(--ink-2); font-size: 15.5px; line-height: 1.6; }
-.card-wide { grid-column: span 2; }
-.card-visual { container-type: inline-size; display: flex; align-items: center; justify-content: center; min-height: 224px; margin: -8px -8px 8px; padding: 16px; border-radius: 14px; background: var(--bg-2); }
-
-.bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-
-
-.keycap {
-  display: inline-grid; place-items: center; min-width: 56px; height: 56px; padding: 0 16px;
-  border-radius: 12px; background: var(--kbd-bg); color: var(--ink);
-  box-shadow: 0 0 0 1px var(--hair-2), inset 0 -2px 0 rgba(0, 0, 0, 0.12), 0 2px 3px rgba(0, 0, 0, 0.08);
-  font-size: 20px; font-weight: 500; letter-spacing: 0.04em;
-}
-.keycap.big { min-width: 120px; height: 68px; font-size: 26px; border-radius: 16px; }
-.keys { display: flex; align-items: center; gap: 12px; }
-.keys-x { font-size: 20px; font-weight: 600; color: var(--ink-3); }
-
-.hover-card {
-  width: 100%; max-width: 280px; padding: 10px 12px; border-radius: 10px;
-  background: var(--card); box-shadow: 0 0 0 0.5px var(--hair-2), var(--shadow);
-  font-size: 12.5px; line-height: 1.45;
-}
-.hover-row { display: grid; grid-template-columns: 56px 1fr auto; align-items: baseline; gap: 10px; padding: 3px 6px; border-radius: 6px; }
-.hover-row:first-child { grid-template-columns: minmax(0, 1fr) auto; margin-bottom: 2px; }
-.hover-row:first-child span { font-weight: 600; color: var(--ink); font-family: var(--mono); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hover-row em { font-style: normal; color: var(--ink-3); font-size: 11.5px; }
-.hover-row > span { color: var(--ink-3); }
-.hover-row b, .hover-row code { font-weight: 500; color: var(--ink); overflow-wrap: anywhere; background: none; padding: 0; }
-.hover-row code { font-size: 11.5px; }
-.hover-row.on { background: var(--bg-3); }
-.hover-row .cp { width: 12px; height: 12px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--ink-3); align-self: center; justify-self: end; position: relative; }
-.hover-row .cp::before { content: ""; position: absolute; left: -3px; top: -3px; width: 10px; height: 10px; border-left: 1.5px solid var(--ink-3); border-top: 1.5px solid var(--ink-3); border-radius: 3px 0 0 0; }
-.hover-card.small { max-width: 250px; }
-
 @keyframes caret { 50% { opacity: 0; } }
 
+/* ---------- Wheel and shortcuts ---------- */
 
-
-/* ---------- App icons ---------- */
-
-/* What kind of app a tile is about, as an icon of its own drawing — not any one app's. */
-.app-icon { flex: none; width: 26px; height: 26px; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.18)); }
-.reads-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 4px; }
-.reads-row li {
-  display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 16px; border-radius: 12px;
-  background: var(--card); box-shadow: 0 0 0 1px var(--hair);
-}
-.reads-row .app-icon { margin-bottom: 4px; }
-.reads-row b { font-size: 14px; line-height: 1.35; }
-.reads-row span { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
-
-/* ---------- Details visuals ---------- */
+/* Both pictures are cut at the same height, so the two texts start on one line. */
+.looks { display: grid; grid-template-columns: minmax(0, 652fr) minmax(0, 524fr); gap: 40px 24px; }
+.looks .cut { container-type: inline-size; overflow: hidden; border-radius: 12px; user-select: none; -webkit-user-select: none; }
+.looks h3 { margin-top: 18px; font-size: 18px; }
+.looks p { max-width: 36em; margin-top: 6px; font-size: 15px; line-height: 1.65; color: var(--ink-2); text-wrap: pretty; }
+#shortcuts { margin-top: 64px; }
 
 /* The layer map where the app puts it, over the hero's Finder window: the pointer is on the
    folder's name and the wheel has gone one step out, to the row, which takes the highlight and
    the number a click would give it; the map stands 16 points right of the pointer with the
    selected row level with it (OverlayView.placeLayerMap). The window is 40 points down the
    scene and cut under its seventh row. */
-.card-visual.cut { display: block; min-height: 0; padding: 0; overflow: hidden; user-select: none; -webkit-user-select: none; }
 /* What has to stay in view runs from the row's badge to 12 points past the map. */
 .cut-map { --sw: 628; --sh: 266; --wx: 32; --wy: 28; --keep: 551; --need: 385; }
 .cut-map .win-finder { left: 0; top: 40px; }
@@ -1068,41 +932,38 @@ html.demo-lock { overflow: hidden; }
    leaves it to backingAlignedRect: laid out, not transformed, so its lines stay whole. */
 .cut-map .d-cross { z-index: 0; margin: -4.5px 0 0 -4.5px; transform: none; }
 
-/* The annotation tools: icons only, the chosen one filled with the accent; each has a single key. */
-.tools { display: flex; gap: 14px; }
-.tool { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.tool svg { box-sizing: content-box; width: 17px; height: 17px; padding: 7.5px; border-radius: 50%; color: #6e6e73; }
-.tool.on svg { background: #007aff; color: #fff; }
-.tool kbd { font-size: 11.5px; }
+/* The element card under the name it is about, held there by Space: the row the pointer is on is
+   the one a click copies, and every row shows its copy glyph. */
+.cut-card { --sw: 480; --sh: 266; --wx: 32; --wy: 120; --keep: 474; --need: 474; }
+/* The window with its sidebar hidden, from its first rows down. */
+.cut-card .win-finder { left: 24px; top: -46px; width: 434px; }
+.cut-card .fd-rows { left: 10px; }
+.cut-card .d-card { left: 60px; top: 126px; }
+.d-card.held span { grid-template-columns: var(--names, 3em) 1fr auto; margin: 0 -7px; padding: 0 7px; border-radius: 7px; }
+.d-card.held span.on { background: rgba(0, 0, 0, 0.08); }
+.d-card u { align-self: center; position: relative; width: 8px; height: 10px; margin: 1px 0 0 14px; border: 1px solid #8e8e93; border-radius: 2px; }
+.d-card u::before { content: ""; position: absolute; left: -4px; top: -4px; width: 6px; height: 8px; border: solid #8e8e93; border-width: 1px 0 0 1px; border-radius: 2px 0 0; }
 
-/* One split capsule beside Copy; its list opens above it, the target used last checked. */
-.send { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; color: #1d1d1f; }
-.send-list { min-width: 164px; padding: 5px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.16), var(--shadow); font-size: 13px; }
-.send-list li { display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 26px; padding: 0 9px 0 28px; border-radius: 7px; position: relative; }
-.send-list li.on { background: rgba(0, 0, 0, 0.08); }
-.send-list li.cur::before { content: ""; position: absolute; left: 11px; top: 7px; width: 4px; height: 8px; border-right: 1.6px solid #3a3a3c; border-bottom: 1.6px solid #3a3a3c; transform: rotate(45deg); }
-.send-list kbd { font-size: 12px; color: #8e8e93; min-width: 0; padding: 0; background: transparent; box-shadow: none; }
-.send-btn { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 16px; background: rgba(0, 0, 0, 0.07); font-size: 13px; font-weight: 600; }
-.send-btn i { width: 1px; height: 14px; margin: 0 9px; background: rgba(0, 0, 0, 0.18); }
-.send-btn b { width: 5.5px; height: 5.5px; margin-top: -3px; border-right: 1.6px solid; border-bottom: 1.6px solid; transform: rotate(45deg); }
+/* ---------- Legend ---------- */
 
+/* What was marked, as the hero shows it, and the lines it got in the legend, under the same
+   number. The list keeps the columns of a heading beside its text. */
+.reads > li {
+  display: grid; grid-template-columns: var(--side) 380px minmax(0, 1fr); column-gap: var(--col); align-items: center;
+  padding: 24px 0; border-top: 1px solid var(--hair);
+}
+.reads > li:first-child { padding-top: 0; border-top: 0; }
+.reads-app h3 { font-size: 18px; }
+.reads-app p { margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+.reads-line { font: 400 13px/1.7 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.reads-line b { display: block; margin-bottom: 4px; }
+.reads-line s { display: block; padding-left: 1.7em; text-decoration: none; color: var(--ink-2); }
+.reads-line .lb { margin-right: 0.15em; }
+.reads-more { padding: 24px 0 0 calc(var(--side) + var(--col)); border-top: 1px solid var(--hair); font-size: 15px; line-height: 1.65; color: var(--ink-2); text-wrap: pretty; }
 
-/* ---------- More precise ---------- */
-
-.precise-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.pblock { display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: var(--r-lg); background: var(--bg-2); }
-.pblock-wide { grid-column: 1 / -1; }
-.pblock h3 { font-size: 20px; }
-.pblock-note { font-size: 15px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
-
-/* A piece of the picture over the legend line it got, the same badge on both: laid out the way
-   the finished image is, picture above, legend below. */
-.bind { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.bind-col { display: flex; flex-direction: column; gap: 10px; }
-/* The two pieces are cut from the hero where its marks 1 and 2 sit: four rows of the Finder
-   list, and the corner of the Safari window that holds the button, from its top edge to the
-   foot of the page's navigation. */
-.bind-crop { position: relative; overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--hair); }
+/* The pieces are cut from the hero where its marks sit: four rows of the Finder list, the corner
+   of the Safari window that holds the button, and the top of the phone. */
+.crop { position: relative; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--hair); }
 .crop-finder { padding: 12px 10px; }
 .crop-finder .fr { min-width: 414px; border-radius: 7.5px; }
 .crop-finder .fr:nth-child(odd) { background: #f5f5f5; }
@@ -1110,163 +971,85 @@ html.demo-lock { overflow: hidden; }
 .fd-name { padding: 0 3.44px; margin: 0 -3.44px; line-height: 17px; }
 .crop-page { height: 108px; }
 .crop-page .win { left: auto; right: 0; top: 0; height: 100%; border-radius: 0; box-shadow: none; overflow: visible; }
-.bind .mk b { transform-origin: 0 0; transition: scale 0.15s ease; }
-.bind-line, .ctx-info {
-  position: relative; margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--legend-bg); color: var(--legend-ink);
-  font: 400 12.5px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere;
-}
-.bind-line::before { content: ""; position: absolute; left: 22px; top: -5px; width: 10px; height: 10px; transform: rotate(45deg); background: var(--legend-bg); }
-.bind-line s, .ctx-info s { text-decoration: none; color: var(--legend-ink-2); }
-.bind-line .lb { margin-right: 0.2em; }
-@media (hover: hover) {
-  .bind-col:hover .mk b { scale: 1.2; }
-  .bind-col:hover .bind-line .lb { scale: 1.15; }
-}
+/* The device keeps the size it has in the hero, 56.25%, so a mark on it is drawn that much larger. */
+.crop-ios { height: 128px; background: linear-gradient(175deg, #0a4f9e, #1b6fc4); }
+.crop-ios .dev { left: 50%; top: 14px; margin-left: -123px; }
+.ios-btn > .mk { inset: 0; width: auto; height: auto; --mpt: 2px; --st: 4px; --bd: 48px; --gap: 12px; }
 
-/* The same request said over an ordinary screenshot, and said with the numbers. */
-.relate { display: flex; flex-direction: column; gap: 12px; }
-.say { position: relative; padding: 14px 20px 16px; border-radius: 18px 18px 18px 6px; background: var(--card); box-shadow: 0 0 0 1px var(--hair); }
-.say-tag { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
-/* The verdict as in the first comparison: red ground and a cross on the ordinary one, green and
-   a tick on Ref's, the same two glyphs at the tag's size. */
-.say-before, .say-after { box-shadow: none; }
-.say-before { background: var(--red-tint); }
-.say-after { background: color-mix(in srgb, var(--green) 14%, transparent); }
-.say-tag::before { width: 16px; height: 16px; }
-.say p { font-size: 16px; line-height: 1.7; text-wrap: pretty; }
-.say-before p { color: var(--ink-2); }
-.say-after p { font-weight: 500; color: var(--ink); }
-/* The phrases that carry no information for the reader are the ones marked. */
-.say mark { padding: 0.08em 0.2em; border-radius: 5px; background: rgba(255, 149, 0, 0.22); color: inherit; }
-.say .lb { margin: -0.2em 0.1em; }
-.relate-key { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0 4px; font-size: 13px; color: var(--ink-2); }
-.relate-key li { display: inline-flex; align-items: center; gap: 6px; }
-
-/* What a mark brings along: the thing on the left, what Ref read about it on the right. */
-.ctx { display: flex; flex-direction: column; gap: 10px; }
-.ctx li { display: grid; grid-template-columns: minmax(180px, 0.9fr) 44px minmax(0, 2fr); align-items: center; gap: 12px; }
-/* Each thing as the hero shows it, under its mark: the folder's name field, the page's button,
-   and the app's button at the size the Simulator shows the device, 56.25%. The room above and
-   to the left of each is its badge's, so the two together sit in the middle. */
-.ctx-el { display: flex; align-items: center; justify-content: center; min-height: 92px; padding: 12px 16px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--hair); }
-.ctx-el > * { flex: none; margin: 30px 0 0 30px; }
-.ctx-el > .fr { display: flex; padding: 0; margin: 28.5px 0 0 12.5px; }
-.ctx-ios { width: 45px; height: 24.75px; }
-.ctx-ios .ios-btn { left: 0; top: 0; transform-origin: 0 0; transform: scale(0.5625); font-size: 17px; line-height: 22px; }
-.ctx-arrow { display: grid; place-items: center; color: var(--ink-3); }
-.ctx-arrow svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* The request itself, the numbers standing for the things. */
+.ask { margin-top: 72px; }
+.ask h3 { padding-top: 6px; font-size: 18px; }
+.ask blockquote { font-size: 26px; font-weight: 500; line-height: 1.6; letter-spacing: -0.005em; text-wrap: pretty; }
+.ask .lb { width: 1.1em; height: 1.1em; margin: -0.2em 0.12em; vertical-align: -0.12em; }
+.ask .lb::after { font-size: 0.65em; }
+.ask p { max-width: 46em; margin-top: 16px; font-size: 15px; line-height: 1.7; color: var(--ink-2); text-wrap: pretty; }
 
 /* ---------- Shortcuts ---------- */
 
-/* Folded under “More”: a link to #shortcuts opens it (site.js). */
-.fold { margin-top: 20px; border-radius: var(--r-lg); background: var(--card); box-shadow: 0 0 0 1px var(--hair); }
-.fold summary { display: flex; align-items: center; gap: 14px; padding: 20px 28px; cursor: pointer; list-style: none; }
-.fold summary::-webkit-details-marker { display: none; }
-.fold summary h3 { font-size: 19px; }
-.fold-hint { font-size: 14px; color: var(--ink-3); }
-.fold summary::after {
-  content: ""; flex: none; width: 10px; height: 10px; margin: 0 6px 0 auto;
-  border-right: 1.5px solid var(--ink-2); border-bottom: 1.5px solid var(--ink-2);
-  transform: rotate(45deg); transition: transform 0.2s ease;
-}
-.fold[open] summary::after { transform: rotate(-135deg); }
-.keys-table { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; padding: 8px 32px; border-radius: var(--r-lg); background: var(--card); box-shadow: 0 0 0 1px var(--hair); }
-.fold .keys-table { padding: 4px 28px 12px; border-radius: 0; box-shadow: none; border-top: 1px solid var(--hair); }
+.side > h3 { font-size: 18px; }
+.keys-table { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; align-items: start; margin-top: -11px; }
 .keys-table table { width: 100%; }
 .keys-table tr { border-bottom: 1px solid var(--hair); }
-.keys-table tr:last-child { border-bottom: 0; }
-.keys-table th, .keys-table td { padding: 14px 0; text-align: left; vertical-align: top; font-size: 15px; line-height: 1.55; }
-.keys-table th { width: 32%; padding-right: 16px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+.keys-table th, .keys-table td { padding: 11px 0; text-align: left; vertical-align: top; font-size: 14px; line-height: 1.6; }
+.keys-table th { width: 7.5em; padding-right: 12px; font-weight: 500; color: var(--ink); white-space: nowrap; }
 .keys-table td { color: var(--ink-2); }
-.keys-table kbd { font-size: 13px; }
+.keys-table kbd { font-size: 12.5px; }
 
 /* ---------- Install ---------- */
 
-.install { padding: 48px; border-radius: 28px; background: var(--bg-2); }
-.install-head { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; }
-.install-head img { width: 96px; height: 96px; margin-top: -4px; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.12)); }
-.install-head h2 { font-size: 34px; }
-.install-ways { margin-top: 16px; }
-/* What Ref asks for and what it does with it, before the download rather than after. */
-.privacy { margin-top: 40px; padding: 24px; border-radius: var(--r-lg); background: var(--card); box-shadow: 0 0 0 1px var(--hair); }
+.install { max-width: 720px; }
+.install-steps { margin: 24px 0 28px; counter-reset: step; }
+.install-steps li { position: relative; padding: 5px 0 5px 1.75em; line-height: 1.65; }
+.install-steps li::before { counter-increment: step; content: counter(step) "."; position: absolute; left: 0; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.install-meta { margin-top: 12px; font-size: 13px; line-height: 1.6; color: var(--ink-3); }
+.privacy { margin-top: 56px; }
 .privacy h3 { font-size: 18px; }
-.perms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 12px 0 0; }
+.privacy > p { margin-top: 16px; font-size: 15px; line-height: 1.7; color: var(--ink-2); }
+.perms { margin: 10px 0 0; }
 .perms div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hair); font-size: 15px; line-height: 1.6; }
 :lang(en) .perms div { grid-template-columns: 10.5em minmax(0, 1fr); }
-.perms dt { font-weight: 600; color: var(--ink); }
+.perms dt { font-weight: 500; }
 .perms dd { margin: 0; color: var(--ink-2); }
-.pledges { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
-.pledges li { position: relative; padding-left: 22px; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
-.pledges li::before { content: ""; position: absolute; left: 3px; top: 0.42em; width: 9px; height: 5px; border-left: 1.8px solid var(--green); border-bottom: 1.8px solid var(--green); transform: rotate(-45deg); }
-@media (max-width: 760px) {
-  .perms { grid-template-columns: minmax(0, 1fr); }
-  .perms div, :lang(en) .perms div { grid-template-columns: minmax(0, 1fr); gap: 0; }
-}
-.way { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: var(--r-lg); background: var(--card); box-shadow: 0 0 0 1px var(--hair); }
-.way h3 { font-size: 18px; }
-.way p { color: var(--ink-2); font-size: 15px; }
-.way .btn { align-self: flex-start; margin-top: 4px; }
-.way-steps { display: flex; flex-direction: column; gap: 8px; counter-reset: way-step; }
-.way-steps li { position: relative; padding-left: 30px; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
-.way-steps li::before {
-  counter-increment: way-step; content: counter(way-step);
-  position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%;
-  background: var(--ink); color: var(--bg); font: 600 11.5px/20px var(--font); text-align: center;
-}
-.way-meta { margin-top: auto; padding-top: 6px; font-size: 13px; line-height: 1.6; color: var(--ink-3); }
 
 /* ---------- FAQ ---------- */
 
-.faq details { border-top: 1px solid var(--hair); }
-.faq details:last-child { border-bottom: 1px solid var(--hair); }
+.faq { max-width: 720px; margin-top: -6px; }
+.faq details { border-bottom: 1px solid var(--hair); }
 .faq summary {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 20px 0; font-size: 18px; font-weight: 600; cursor: pointer; list-style: none;
+  padding: 16px 0; font-size: 17px; font-weight: 500; line-height: 1.5; cursor: pointer; list-style: none;
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after {
-  content: ""; flex: none; width: 10px; height: 10px; margin-right: 6px;
+  content: ""; flex: none; width: 8px; height: 8px; margin: -4px 5px 0 0;
   border-right: 1.5px solid var(--ink-2); border-bottom: 1.5px solid var(--ink-2);
   transform: rotate(45deg); transition: transform 0.2s ease;
 }
-.faq details[open] summary::after { transform: rotate(-135deg); }
-.faq details p { padding: 0 0 22px; color: var(--ink-2); max-width: 64ch; }
+.faq details[open] summary::after { transform: translateY(4px) rotate(-135deg); }
+.faq details p { padding: 0 32px 20px 0; font-size: 16px; line-height: 1.7; color: var(--ink-2); text-wrap: pretty; }
 
 /* ---------- Footer ---------- */
 
-.site-footer { color: var(--ink-2); }
-.footer-cta {
-  position: relative; overflow: hidden; padding: 104px 0; text-align: center;
-  background: #0f0f12; color: #f5f5f7;
-}
-.footer-cta::before {
-  content: ""; position: absolute; inset: -40% 0 auto; height: 120%; pointer-events: none;
-  background: radial-gradient(50% 60% at 50% 40%, rgba(255, 59, 48, 0.28) 0%, rgba(255, 59, 48, 0) 70%);
-}
-.footer-cta .container { position: relative; display: flex; flex-direction: column; align-items: center; }
-.footer-cta img { width: 80px; height: 80px; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45)); }
-.footer-cta h2 { margin-top: 28px; font-size: 40px; color: #fff; }
-.footer-cta p { margin-top: 14px; font-size: 17px; color: rgba(255, 255, 255, 0.64); }
-.footer-cta .cta { margin-top: 32px; }
-
-.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; padding-top: 56px; padding-bottom: 40px; }
-.footer-brand p { margin-top: 12px; font-size: 15px; }
-.footer-brand .brand { color: var(--ink); }
-.footer-grid nav { display: flex; flex-direction: column; gap: 10px; }
-.footer-grid h3 { margin-bottom: 6px; font-size: 14px; color: var(--ink); }
-.footer-grid nav a { font-size: 14.5px; color: var(--ink-2); }
-.footer-grid nav a:hover { color: var(--ink); }
-.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 24px; padding-bottom: 40px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--ink-3); }
+.site-footer { padding-bottom: 40px; }
+.site-footer .container::before { content: ""; display: block; height: 1px; margin-bottom: 48px; background: var(--hair); }
+.footer-line { font-size: 22px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
+.site-footer nav a { font-size: 15px; color: var(--ink-2); }
+.site-footer nav a:hover { color: var(--ink); }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 56px; font-size: 13px; color: var(--ink-3); }
 .footer-langs { display: flex; gap: 16px; }
 .footer-langs [aria-current] { color: var(--ink); font-weight: 500; }
+.footer-langs a { text-decoration: none; }
 .footer-langs a:hover { color: var(--ink); }
 
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1100px) {
-  :root { --section: 96px; }
+  :root { --section: 88px; --side: 180px; }
   h2 { font-size: 36px; }
-  .hero h1 { font-size: 58px; }
+  .hero h1 { font-size: 56px; }
+  .hero-copy { column-gap: 40px; }
+  .reads > li { grid-template-columns: var(--side) 320px minmax(0, 1fr); }
 }
 
 /* Five section links need room; below this the navigation folds into the menu. */
@@ -1284,72 +1067,58 @@ html.demo-lock { overflow: hidden; }
 }
 
 @media (max-width: 900px) {
-  :root { --section: 80px; }
+  :root { --section: 72px; }
   .hero { padding-top: 40px; }
-  .hero .container-wide { margin-top: 36px; }
+  .hero-copy { grid-template-columns: minmax(0, 1fr); }
   .hero h1 { font-size: 48px; }
-  .demo { margin-top: 48px; border-radius: 16px; }
-  .vs2, .precise-grid { grid-template-columns: minmax(0, 1fr); }
-  /* With the block full width, the two pairs fit side by side. */
-  .bind { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .reads-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  /* Two columns: let later cards fill the slot a wide card leaves. */
-  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
-  .card-wide { grid-column: span 2; }
-  .keys-table { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .keys-table table:first-child tr:last-child { border-bottom: 1px solid var(--hair); }
-  .install { padding: 32px; border-radius: 24px; }
-  .install-head { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .install-head img { width: 72px; height: 72px; }
-  .install-head h2 { font-size: 30px; }
-  .install-ways { margin-top: 32px; }
-  .footer-cta { padding: 80px 0; }
-  .footer-cta h2 { font-size: 32px; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-  .footer-brand { grid-column: 1 / -1; }
+  .hero-lede { margin-top: 20px; }
+  .hero-get { flex-direction: row; align-items: center; gap: 16px; margin-top: 24px; }
+  .hero .demo { margin-top: 36px; }
+  .side { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+  .keys-table, .faq { margin-top: 0; }
+  .ask { margin-top: 56px; }
+  .ask h3 { padding-top: 0; }
+  .ask blockquote { font-size: 23px; }
+  /* The picture beside its words, the legend lines under both. */
+  .reads > li { grid-template-columns: 320px minmax(0, 1fr); gap: 16px 24px; }
+  .reads > li:first-child { padding-top: 0; }
+  .reads-app { order: 1; }
+  .reads-line { order: 2; grid-column: 1 / -1; }
+  .reads-more { padding-left: 0; }
+  .looks { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 600px) {
-  :root { --section: 64px; --gutter: 20px; }
+  :root { --section: 60px; --gutter: 20px; }
   body { font-size: 16px; }
-  h2 { font-size: 30px; }
-  .hero h1 { font-size: 36px; letter-spacing: -0.01em; }
+  h2 { font-size: 28px; }
+  .hero { padding-top: 28px; }
+  .hero h1 { font-size: 38px; letter-spacing: -0.01em; }
   /* "Screenshot annotation" stays one line on a 375px phone. */
   :lang(en) .hero h1 { font-size: 32px; }
-  .mark { outline-width: 0.055em; }
-  .cta { flex-direction: column; align-items: stretch; width: 100%; }
-  .cta .btn { width: 100%; }
-  .copy code { font-size: 14px; }
-  .demo { margin-left: calc(var(--gutter) * -1 + 8px); margin-right: calc(var(--gutter) * -1 + 8px); border-radius: 12px; }
-  .demo-caption { padding: 14px 16px 0; font-size: 13px; }
-  .section-head { margin-bottom: 36px; }
-  .section-lede { font-size: 17px; }
-  /* One column on phones: two side-by-side cards leave no room for the code samples and mock UI. */
-  .bento { grid-template-columns: minmax(0, 1fr); }
-  .card-wide { grid-column: auto; }
-  .card-visual { min-height: 196px; }
-  .card, .way, .pblock { padding: 22px; }
-  .vs2-item figcaption { padding: 16px 18px; }
-  .bind { grid-template-columns: minmax(0, 1fr); }
-  .ctx li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .ctx-arrow svg { width: 20px; height: 20px; transform: rotate(90deg); }
-  .reads-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .say p { font-size: 15px; }
-  .fold summary { padding: 18px 22px; }
-  .keys-table, .fold .keys-table { padding: 4px 20px; }
-  .keys-table th { width: 38%; white-space: normal; }
-  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
-  .footer-cta h2 { font-size: 28px; }
+  .mark { outline-width: 0.055em; margin-left: 0.055em; }
+  .hero-lede, .section-lede { font-size: 17px; }
+  .hero-get { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .hero .demo { margin: 32px calc(var(--gutter) * -1 + 8px) 0; }
+  .demo-caption { padding: 12px 12px 0; font-size: 13px; }
+  .section-head { margin-bottom: 32px; }
+  .vs2 { grid-template-columns: minmax(0, 1fr); }
+  .vs2 figcaption b { display: block; }
+  .reads > li { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .reads-app { order: 0; }
+  .ask blockquote { font-size: 20px; }
+  .keys-table { grid-template-columns: minmax(0, 1fr); }
+  .perms div, :lang(en) .perms div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .faq details p { padding-right: 0; }
+  .footer-line { font-size: 20px; }
   .footer-bottom { flex-direction: column; }
 }
 
 /* The narrowest phones (320–359px): let the few fixed-width pieces give way. */
 @media (max-width: 359px) {
   .nowrap { white-space: normal; }
-  .way .btn { align-self: stretch; height: auto; min-height: 48px; padding: 10px 16px; white-space: normal; text-align: center; }
   .hero h1 { font-size: 32px; }
   :lang(en) .hero h1 { font-size: 28px; }
-  .copy code { font-size: 13px; }
 }
 
 /* ---------- Motion ---------- */

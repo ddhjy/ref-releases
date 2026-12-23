@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ref — AI-friendly screenshot annotation · macOS</title>
-<meta name="description" content="AI-friendly screenshot annotation, in the macOS menu bar. Faster: smart selection, picked in one click. More precise: numbered automatically, with the details read for you and organized into a legend. Paste it into Cursor, ChatGPT or Claude.">
+<meta name="description" content="Ref is a screenshot annotation tool in the macOS menu bar. Press ⌥⌘R and click the button, file or line of code you mean: its number, path and source location go into one image with your request, ready to paste into Cursor, ChatGPT or Claude.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161617">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:title" content="Ref — AI-friendly screenshot annotation">
-<meta property="og:description" content="Faster: smart selection, picked in one click. More precise: numbered automatically, with the details read for you and organized into a legend. Paste it into Cursor, ChatGPT or Claude.">
+<meta property="og:description" content="One click marks it, every spot gets a number, and the image says which file or line of code that is. Paste it into Cursor, ChatGPT or Claude.">
 <meta property="og:url" content="https://ref.suixinapp.com/en/">
 <meta property="og:image" content="https://ref.suixinapp.com/assets/img/og-en.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="Ref: numbered marks on a screenshot and the legend band underneath">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ref — AI-friendly screenshot annotation">
-<meta name="twitter:description" content="Smart selection, one click to pick; auto-numbered, with the details read for you and organized into a legend. Paste it into Cursor, ChatGPT or Claude.">
+<meta name="twitter:description" content="One click marks it, every spot gets a number, and the image says which file or line of code that is. Paste it into Cursor, ChatGPT or Claude.">
 <meta name="twitter:image" content="https://ref.suixinapp.com/assets/img/og-en.png">
 
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -49,7 +49,7 @@
   "operatingSystem": "macOS 26",
   "applicationCategory": "UtilitiesApplication",
   "description": "AI-friendly screenshot annotation, in the macOS menu bar. Press a hotkey and click what you mean: Ref snaps to the element, numbers it, and writes your request together with its path and links into one image on the clipboard.",
-  "softwareVersion": "0.3.61",
+  "softwareVersion": "0.3.62",
   "downloadUrl": "https://github.com/ddhjy/ref-releases/releases/latest",
   "releaseNotes": "https://github.com/ddhjy/ref-releases/releases",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -69,14 +69,14 @@
       <span>Ref</span>
     </a>
     <nav class="nav-links" id="nav" aria-label="Page">
-      <a href="#faster">Faster</a>
-      <a href="#precise">More precise</a>
-      <a href="#details">More</a>
+      <a href="#faster">Marking</a>
+      <a href="#precise">Legend</a>
+      <a href="#details">Shortcuts</a>
       <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-primary btn-sm" href="#install">Download</a>
+      <a class="btn btn-quiet btn-sm" href="#install">Download</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
         <span></span><span></span>
       </button>
@@ -86,18 +86,18 @@
 
 <main id="main">
 
-<!-- ========== Hero ========== -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero-copy">
     <h1 id="hero-title"><span class="mark">AI-friendly</span> <span class="nowrap">screenshot annotation</span></h1>
-    <ul class="lede-2">
-      <li><a href="#faster"><b>Faster</b><span>Smart selection, one click to pick</span></a></li>
-      <li><a href="#precise"><b>More precise</b><span>Auto-numbered; details read for you, organized into a legend</span></a></li>
-    </ul>
+    <p class="hero-lede">Press <kbd>⌥⌘R</kbd> and click the button, file or line of code you mean. Ref numbers it, reads its path or source location, and writes that into one image with your request. Paste it into Cursor, ChatGPT or Claude.</p>
+    <div class="hero-get">
+      <a class="btn btn-primary" href="/download/Ref-0.3.62.dmg" data-download-dmg>Download Ref</a>
+      <p>macOS 26 or later · Apple silicon and Intel</p>
+    </div>
     <p class="notice" data-old-macos hidden>Your Mac is on macOS <span data-macos-version></span>, and Ref needs macOS 26. Update under System Settings → General → Software Update first, then come back to download.</p>
     <p class="notice" data-not-mac hidden>Ref is a Mac app, and this device doesn’t look like a Mac. Send the address to your Mac and download it there: <button class="link-btn copy" type="button" data-copy="https://ref.suixinapp.com/en/"><span class="copy-idle">Copy link</span><span class="copy-done">Copied</span></button></p>
   </div>
-  <div class="container-wide">
+  <div class="container">
     <figure class="demo" aria-label="An image copied by Ref: six numbered marks on a screenshot, and a legend band underneath that spells out what each mark refers to">
       <div class="demo-frame">
       <div class="demo-screen" aria-hidden="true">
@@ -200,51 +200,63 @@
         <span class="mk mk-text" style="--x:76.1%;--y:78%" data-n="6"><b>6</b>Label: Export CSV</span>
       </div>
 
-      <pre class="demo-legend" data-legend><span class="ll" data-n="0"><em>Overall request: </em>add an Export button in 4, styled like 2; the code goes in 1; on iOS, next to 3</span>
-<span class="ll" data-n="1">├─ <i class="lb" data-n="1">①</i> New component goes here
-<s>│  └─ text field “components” · folder · ~/Projects/ledger/src/components ·
-│     com.apple.finder · 23%×25%</s></span>
-<span class="ll" data-n="2">├─ <i class="lb" data-n="2">②</i> Match this style
-<s>│  └─ button “New invoice” · 92%×13%
-│     ↳ Toolbar @ src/components/Toolbar.tsx:18 · button.primary · 124×32
-│       13px Inter 600 #FFFFFF bg #0D44E8</s></span>
-<span class="ll" data-n="3">├─ <i class="lb" data-n="3">③</i> On iOS, put it left of this
-<s>│  └─ UIButton “New” · com.apple.iphonesimulator · 44%×39%
-│     ↳ PillButton : UIButton · InvoiceListViewController.addButton ·
-│       (296, 62) 80×44 pt · 17pt SFProText-Semibold #FFFFFF bg #0D44E8 · radius 22</s></span>
-<span class="ll" data-n="4">├─ <i class="lb" data-n="4">④</i> Export button goes here
-<s>│  └─ region · 75%×71% – 95%×88%</s></span>
-<span class="ll" data-n="5">├─ <i class="lb" data-n="5">⑤</i> Right edge lines up with the table
-<s>│  └─ arrow · 92%×66% to 96%×47%</s></span>
-<span class="ll" data-n="6">└─ <i class="lb" data-n="6">⑥</i> Label: Export CSV
-<s>   └─ text · 76%×78%</s></span>
-<span class="ll sig" data-n="7">page · http://localhost:3100/invoices
+      <pre class="demo-legend" data-legend><span class="ll" data-n="0"><em>Overall request</em> add an Export button in <i class="lb" data-n="4">4</i>, styled like <i class="lb" data-n="2">2</i>; the code goes in <i class="lb" data-n="1">1</i>; on iOS, next to <i class="lb" data-n="3">3</i></span><span class="ll it" data-n="1"><i class="lb" data-n="1">①</i> New component goes here
+<s>text field “components” · folder · ~/Projects/ledger/src/components ·
+com.apple.finder · 23%×25%</s></span><span class="ll it" data-n="2"><i class="lb" data-n="2">②</i> Match this style
+<s>button “New invoice” · 92%×13%
+↳ Toolbar @ src/components/Toolbar.tsx:18 · button.primary · 124×32
+  13px Inter 600 #FFFFFF bg #0D44E8</s></span><span class="ll it" data-n="3"><i class="lb" data-n="3">③</i> On iOS, put it left of this
+<s>UIButton “New” · com.apple.iphonesimulator · 44%×39%
+↳ PillButton : UIButton · InvoiceListViewController.addButton ·
+  (296, 62) 80×44 pt · 17pt SFProText-Semibold #FFFFFF bg #0D44E8 · radius 22</s></span><span class="ll it" data-n="4"><i class="lb" data-n="4">④</i> Export button goes here
+<s>region · 75%×71% – 95%×88%</s></span><span class="ll it" data-n="5"><i class="lb" data-n="5">⑤</i> Right edge lines up with the table
+<s>arrow · 92%×66% to 96%×47%</s></span><span class="ll it last" data-n="6"><i class="lb" data-n="6">⑥</i> Label: Export CSV
+<s>text · 76%×78%</s></span><span class="ll sig" data-n="7">page · http://localhost:3100/invoices
 Ref · 2880×1800 px · com.apple.Safari “Invoices — Ledger” · 2026-10-26 10:00</span></pre>
-      <!-- Notes on the picture, not part of it: the caption says the same in words. -->
-      <ul class="demo-guides" aria-hidden="true">
-        <li class="dg dg-num" style="--x:27.4cqw;--from:17cqw;--line:4"><span>Number</span><i></i>Same <b>2</b> as on the image</li>
-        <li class="dg dg-read" style="--x:51cqw;--line:5;--lines:3"><span>Context</span><i></i>Ref read these three lines</li>
-      </ul>
       </div>
-      <figcaption class="demo-caption">This is what lands on the clipboard. ①–⑥ on the image match ①–⑥ in the legend below, so the AI reads it by number.</figcaption>
+      <figcaption class="demo-caption">This is the image that gets copied. White lines are your requests; gray lines are what Ref read.</figcaption>
     </figure>
   </div>
 </section>
 
-<!-- ========== Faster ========== -->
-<section class="section section-alt" id="faster" aria-labelledby="faster-title">
+<section class="section" id="faster" aria-labelledby="faster-title">
   <div class="container">
     <header class="section-head">
-      <h2 id="faster-title">Faster</h2>
-      <p class="section-lede">Smart selection: move the pointer and the highlight snaps to the element. One click, and it is marked.</p>
+      <h2 id="faster-title">The highlight finds the edges</h2>
+      <p class="section-lede">Move over a button, a file or a line of text and the highlight snaps to it. Click, and it is framed and numbered.</p>
     </header>
 
     <div class="vs2">
-      <figure class="vs2-item">
-        <figcaption>
-          <b>Ordinary screenshot tool</b>
-          <ul class="chips"><li>Pick a tool</li><li>Drag a box</li><li>Line it up</li><li>Switch to text</li><li>Type</li></ul>
-        </figcaption>
+      <figure>
+        <div class="shot shot-web" aria-hidden="true">
+          <div class="desk">
+            <div class="win win-safari on">
+              <span class="tl"><i></i><i></i><i></i></span>
+              <span class="cap sf-side"><i class="g i-sidebar"></i><i class="g i-chevs"></i></span>
+              <span class="cap sf-nav"><i class="g i-back"></i><i class="sep"></i><i class="g i-fwd dim"></i></span>
+              <span class="cap sf-url"><i class="g i-pagemenu"></i><span>localhost:3100<em>/invoices</em></span><i class="g i-reload"></i></span>
+              <span class="cap sf-acts"><i class="g i-share"></i><i class="g i-plus"></i><i class="g i-tabs"></i></span>
+              <div class="pg">
+                <div class="pg-nav"><b>Ledger</b><span class="on">Invoices</span><span>Customers</span><span>Reports</span><span>Settings</span><span class="pg-btn pin">New invoice<i class="mk mk-frame next"><b>3</b></i><span class="d-cursor" style="left:90%;top:60%"><svg viewBox="0 0 23 23"><path d="M11.5 1v21M1 11.5h21" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="square"/><path d="M11.5 1v21M1 11.5h21" fill="none" stroke="#000" stroke-width="1"/></svg></span></span></div>
+                <div class="pg-body">
+                  <div class="pg-h"><b class="pin">Invoices<i class="mk mk-frame"><b>1</b></i></b><small>24 this month · $128,400 outstanding</small></div>
+                  <div class="pg-table">
+                    <div class="pg-th"><span>Number</span><span>Customer</span><span>Amount</span><span>Status</span></div>
+                    <div class="pg-tr"><span>INV-0241</span><span>Northwind</span><span>$12,800</span><span><i class="st paid">Paid</i></span></div>
+                    <div class="pg-tr"><span>INV-0240</span><span>Acme</span><span>$9,600</span><span><i class="st">Due</i></span></div>
+                    <div class="pg-tr"><span>INV-0239</span><span><i class="pin">Globex<i class="mk mk-frame"><b>2</b></i></i></span><span>$32,000</span><span><i class="st">Due</i></span></div>
+                    <div class="pg-tr"><span>INV-0238</span><span>Initech</span><span>$4,500</span><span><i class="st paid">Paid</i></span></div>
+                    <div class="pg-tr"><span>INV-0237</span><span>Umbrella</span><span>$18,200</span><span><i class="st late">Overdue</i></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="d-card on" style="--names:5.8em"><b><em>Button</em><small>Hold Space to copy</small></b><span><i>Name</i><em>New invoice</em></span><span><i>Component</i><em class="code">Toolbar</em></span><span><i>Source</i><em class="code">src/components/Toolbar.tsx:18</em></span><span><i>Selector</i><em class="code">button.primary</em></span><span><i>Size</i><em class="code">124×32</em></span><span><i>Font</i><em class="code">13px Inter 600</em></span><span><i>Color</i><em class="code">#FFFFFF</em></span><span><i>Background</i><em class="code">#0D44E8</em></span><span><i>Page</i><em class="code">http://localhost:3100/invoices</em></span><span><i>App</i><em class="code">com.apple.Safari</em></span></div>
+          </div>
+        </div>
+        <figcaption><b>Ref</b>Point, click</figcaption>
+      </figure>
+      <figure>
         <div class="shot shot-web" aria-hidden="true">
           <div class="desk">
             <div class="win win-safari on">
@@ -278,152 +290,86 @@ Ref · 2880×1800 px · com.apple.Safari “Invoices — Ledger” · 2026-10-26
             </div>
           </div>
         </div>
-      </figure>
-
-      <figure class="vs2-item is-ref">
-        <figcaption>
-          <b>Ref</b>
-          <ul class="chips"><li>Point</li><li>Click</li></ul>
-        </figcaption>
-        <div class="shot shot-web" aria-hidden="true">
-          <div class="desk">
-            <div class="win win-safari on">
-              <span class="tl"><i></i><i></i><i></i></span>
-              <span class="cap sf-side"><i class="g i-sidebar"></i><i class="g i-chevs"></i></span>
-              <span class="cap sf-nav"><i class="g i-back"></i><i class="sep"></i><i class="g i-fwd dim"></i></span>
-              <span class="cap sf-url"><i class="g i-pagemenu"></i><span>localhost:3100<em>/invoices</em></span><i class="g i-reload"></i></span>
-              <span class="cap sf-acts"><i class="g i-share"></i><i class="g i-plus"></i><i class="g i-tabs"></i></span>
-              <div class="pg">
-                <div class="pg-nav"><b>Ledger</b><span class="on">Invoices</span><span>Customers</span><span>Reports</span><span>Settings</span><span class="pg-btn pin">New invoice<i class="mk mk-frame next"><b>3</b></i><span class="d-cursor" style="left:90%;top:60%"><svg viewBox="0 0 23 23"><path d="M11.5 1v21M1 11.5h21" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="square"/><path d="M11.5 1v21M1 11.5h21" fill="none" stroke="#000" stroke-width="1"/></svg></span></span></div>
-                <div class="pg-body">
-                  <div class="pg-h"><b class="pin">Invoices<i class="mk mk-frame"><b>1</b></i></b><small>24 this month · $128,400 outstanding</small></div>
-                  <div class="pg-table">
-                    <div class="pg-th"><span>Number</span><span>Customer</span><span>Amount</span><span>Status</span></div>
-                    <div class="pg-tr"><span>INV-0241</span><span>Northwind</span><span>$12,800</span><span><i class="st paid">Paid</i></span></div>
-                    <div class="pg-tr"><span>INV-0240</span><span>Acme</span><span>$9,600</span><span><i class="st">Due</i></span></div>
-                    <div class="pg-tr"><span>INV-0239</span><span><i class="pin">Globex<i class="mk mk-frame"><b>2</b></i></i></span><span>$32,000</span><span><i class="st">Due</i></span></div>
-                    <div class="pg-tr"><span>INV-0238</span><span>Initech</span><span>$4,500</span><span><i class="st paid">Paid</i></span></div>
-                    <div class="pg-tr"><span>INV-0237</span><span>Umbrella</span><span>$18,200</span><span><i class="st late">Overdue</i></span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="d-card on" style="--names:5.8em"><b><em>Button</em><small>Hold Space to copy</small></b><span><i>Name</i><em>New invoice</em></span><span><i>Component</i><em class="code">Toolbar</em></span><span><i>Source</i><em class="code">src/components/Toolbar.tsx:18</em></span><span><i>Selector</i><em class="code">button.primary</em></span><span><i>Size</i><em class="code">124×32</em></span><span><i>Font</i><em class="code">13px Inter 600</em></span><span><i>Color</i><em class="code">#FFFFFF</em></span><span><i>Background</i><em class="code">#0D44E8</em></span><span><i>Page</i><em class="code">http://localhost:3100/invoices</em></span><span><i>App</i><em class="code">com.apple.Safari</em></span></div>
-          </div>
-        </div>
+        <figcaption><b>Ordinary screenshot tool</b>Pick a tool, drag a box, line it up, switch to text, type</figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<!-- ========== More precise ========== -->
 <section class="section" id="precise" aria-labelledby="precise-title">
   <div class="container">
     <header class="section-head">
-      <h2 id="precise-title">More precise</h2>
-      <p class="section-lede">Every spot is numbered automatically. Ref reads what each element is, which page it is on, its path and link, and writes it all into the image as a legend, organized by number alongside the notes you write.</p>
+      <h2 id="precise-title">Whatever Ref reads goes into the image</h2>
+      <p class="section-lede">Every mark gets a number. Under the screenshot, each number lists your request, followed by what Ref read at that spot.</p>
     </header>
 
-    <div class="precise-grid">
-      <article class="pblock">
-        <h3>Your request sits with the thing it points at</h3>
-        <div class="bind" aria-hidden="true">
-          <div class="bind-col">
-            <div class="bind-crop crop-finder piece">
-              <div class="fr"><span><i class="disc g i-disc open"></i><i class="gi i-folder"></i>src</span><span>Today, 9:40 AM</span><span>--</span></div>
-              <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i>api</span><span>Yesterday, 10:14 PM</span><span>--</span></div>
-              <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i><i class="pin fd-name">components<i class="mk mk-frame"><b>1</b></i></i></span><span>Today, 9:40 AM</span><span>--</span></div>
-              <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i>hooks</span><span>10/3/26, 2:02 PM</span><span>--</span></div>
+    <ul class="reads">
+      <li>
+        <div class="reads-app"><h3>Finder</h3><p>Full path</p></div>
+        <div class="crop crop-finder piece" aria-hidden="true">
+          <div class="fr"><span><i class="disc g i-disc open"></i><i class="gi i-folder"></i>src</span><span>Today, 9:40 AM</span><span>--</span></div>
+          <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i>api</span><span>Yesterday, 10:14 PM</span><span>--</span></div>
+          <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i><i class="pin fd-name">components<i class="mk mk-frame"><b>1</b></i></i></span><span>Today, 9:40 AM</span><span>--</span></div>
+          <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i>hooks</span><span>10/3/26, 2:02 PM</span><span>--</span></div>
+        </div>
+        <pre class="reads-line"><b><i class="lb" data-n="1">①</i> New component goes here</b><s>folder · ~/Projects/ledger/src/components</s></pre>
+      </li>
+      <li>
+        <div class="reads-app"><h3>Browsers</h3><p>URL, selector, component name and source location</p></div>
+        <div class="crop crop-page piece" aria-hidden="true">
+          <div class="win win-safari on">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="cap sf-side"><i class="g i-sidebar"></i><i class="g i-chevs"></i></span>
+            <span class="cap sf-nav"><i class="g i-back"></i><i class="sep"></i><i class="g i-fwd dim"></i></span>
+            <span class="cap sf-url"><i class="g i-pagemenu"></i><span>localhost:3100<em>/invoices</em></span><i class="g i-reload"></i></span>
+            <span class="cap sf-acts"><i class="g i-share"></i><i class="g i-plus"></i><i class="g i-tabs"></i></span>
+            <div class="pg">
+              <div class="pg-nav"><b>Ledger</b><span class="on">Invoices</span><span>Customers</span><span>Reports</span><span>Settings</span><span class="pg-btn pin">New invoice<i class="mk mk-frame"><b>2</b></i></span></div>
             </div>
-            <pre class="bind-line"><i class="lb" data-n="1">①</i> New component goes here
-<s>└─ folder · ~/Projects/ledger/src/components</s></pre>
           </div>
-          <div class="bind-col">
-            <div class="bind-crop crop-page piece">
-              <div class="win win-safari on">
-                <span class="tl"><i></i><i></i><i></i></span>
-                <span class="cap sf-side"><i class="g i-sidebar"></i><i class="g i-chevs"></i></span>
-                <span class="cap sf-nav"><i class="g i-back"></i><i class="sep"></i><i class="g i-fwd dim"></i></span>
-                <span class="cap sf-url"><i class="g i-pagemenu"></i><span>localhost:3100<em>/invoices</em></span><i class="g i-reload"></i></span>
-                <span class="cap sf-acts"><i class="g i-share"></i><i class="g i-plus"></i><i class="g i-tabs"></i></span>
-                <div class="pg">
-                  <div class="pg-nav"><b>Ledger</b><span class="on">Invoices</span><span>Customers</span><span>Reports</span><span>Settings</span><span class="pg-btn pin">New invoice<i class="mk mk-frame"><b>2</b></i></span></div>
-                </div>
+        </div>
+        <pre class="reads-line"><b><i class="lb" data-n="2">②</i> Match this style</b><s>button “New invoice” · http://localhost:3100/invoices
+↳ Toolbar @ src/components/Toolbar.tsx:18 · button.primary</s></pre>
+      </li>
+      <li>
+        <div class="reads-app"><h3>iOS Simulator</h3><p>View class, frame, font and colors</p></div>
+        <div class="crop crop-ios piece" aria-hidden="true">
+          <div class="dev">
+            <i class="gi i-bezel"></i>
+            <div class="ios">
+              <div class="ios-status"><b>10:00</b><i class="ios-island"></i><span><i class="g i-cell"></i><i class="g i-wifi"></i><i class="g i-ibatt"></i></span></div>
+              <div class="ios-nav"><b>Invoices</b><span class="ios-btn">New<i class="mk mk-frame"><b>3</b></i></span></div>
+              <p class="ios-sub">24 this month · $128,400 outstanding</p>
+              <div class="ios-list">
+                <div class="ios-cell"><b>Northwind</b><span>$12,800</span><small>INV-0241</small><i class="st paid">Paid</i></div>
               </div>
             </div>
-            <pre class="bind-line"><i class="lb" data-n="2">②</i> Match this style
-<s>└─ button · button.primary · Toolbar.tsx:18</s></pre>
           </div>
         </div>
-        <p class="pblock-note">① on the image and ① in the legend are the same spot. The AI never guesses which sentence goes with which box.</p>
-      </article>
+        <pre class="reads-line"><b><i class="lb" data-n="3">③</i> On iOS, to the left of this</b><s>UIButton “New”
+↳ PillButton · InvoiceListViewController.addButton · (296, 62) 80×44 pt · 17pt SFProText-Semibold</s></pre>
+      </li>
+    </ul>
+    <p class="reads-more">In code editors Ref reads the file path and the cursor line, in terminals the current line, and in other apps the control type and title.</p>
 
-      <article class="pblock">
-        <h3>Say how things relate, by number</h3>
-        <div class="relate">
-          <blockquote class="say say-before">
-            <span class="say-tag">Ordinary screenshot</span>
-            <p>“<mark>That folder</mark> in the Finder on the left… no, <mark>the one under src</mark>… make it look like <mark>that blue button</mark>, put an Export button in <mark>the empty space at the bottom right</mark>, and on iOS too, <mark>next to that New button</mark>.”</p>
-          </blockquote>
-          <blockquote class="say say-after">
-            <span class="say-tag">Ref · Overall request</span>
-            <p>Add an Export button in <i class="lb" data-n="4">④</i>, styled like <i class="lb" data-n="2">②</i>; the code goes in <i class="lb" data-n="1">①</i>; on iOS, next to <i class="lb" data-n="3">③</i>.</p>
-          </blockquote>
-          <ul class="relate-key" aria-hidden="true">
-            <li><i class="lb" data-n="1">①</i>components</li>
-            <li><i class="lb" data-n="2">②</i>New invoice</li>
-            <li><i class="lb" data-n="3">③</i>New</li>
-            <li><i class="lb" data-n="4">④</i>bottom-right region</li>
-          </ul>
-        </div>
-        <p class="pblock-note">Pointing at elements by number lowers the mental load and makes the request clearer.</p>
-      </article>
-
-      <article class="pblock pblock-wide">
-        <h3>Not just pixels: paths, links and control details come along</h3>
-        <ul class="ctx" aria-hidden="true">
-          <li>
-            <span class="ctx-el piece"><span class="fr"><span><i class="gi i-folder"></i><i class="pin fd-name">components<i class="mk mk-frame"><b>1</b></i></i></span></span></span>
-            <span class="ctx-arrow"><svg viewBox="0 0 24 24"><path d="M4 12h15m0 0-5-5m5 5-5 5"/></svg></span>
-            <pre class="ctx-info">folder · ~/Projects/ledger/src/components</pre>
-          </li>
-          <li>
-            <span class="ctx-el piece"><span class="pg-btn pin">New invoice<i class="mk mk-frame"><b>2</b></i></span></span>
-            <span class="ctx-arrow"><svg viewBox="0 0 24 24"><path d="M4 12h15m0 0-5-5m5 5-5 5"/></svg></span>
-            <pre class="ctx-info">button · http://localhost:3100/invoices
-<s>↳ Toolbar @ src/components/Toolbar.tsx:18 · button.primary</s></pre>
-          </li>
-          <li>
-            <span class="ctx-el piece"><span class="pin ctx-ios"><span class="ios-btn">New</span><i class="mk mk-frame"><b>3</b></i></span></span>
-            <span class="ctx-arrow"><svg viewBox="0 0 24 24"><path d="M4 12h15m0 0-5-5m5 5-5 5"/></svg></span>
-            <pre class="ctx-info">UIButton · PillButton · InvoiceListViewController.addButton
-<s>↳ (296, 62) 80×44 pt · 17pt SFProText-Semibold</s></pre>
-          </li>
-        </ul>
-        <p class="pblock-note">With only a name, the AI can’t find that folder. With the path, it opens it.</p>
-        <ul class="reads-row">
-          <li><img class="app-icon" src="../assets/img/app-finder.svg" alt="" width="26" height="26"><b>Finder</b><span>Full path</span></li>
-          <li><img class="app-icon" src="../assets/img/app-editor.svg" alt="" width="26" height="26"><b>Code editors</b><span>File path · cursor line</span></li>
-          <li><img class="app-icon" src="../assets/img/app-terminal.svg" alt="" width="26" height="26"><b>Terminals</b><span>Current line</span></li>
-          <li><img class="app-icon" src="../assets/img/app-browser.svg" alt="" width="26" height="26"><b>Browsers</b><span>URL · selector · component &amp; source</span></li>
-          <li><img class="app-icon" src="../assets/img/app-simulator.svg" alt="" width="26" height="26"><b>iOS Simulator</b><span>View class · frame · font &amp; colors</span></li>
-          <li><img class="app-icon" src="../assets/img/app-other.svg" alt="" width="26" height="26"><b>Other apps</b><span>Control type · title</span></li>
-        </ul>
-      </article>
+    <div class="side ask">
+      <h3>Write requests with the numbers</h3>
+      <div>
+        <blockquote>Add an Export button in <i class="lb" data-n="4">4</i>, styled like <i class="lb" data-n="2">2</i>; the code goes in <i class="lb" data-n="1">1</i>; on iOS, next to <i class="lb" data-n="3">3</i>.</blockquote>
+        <p>①, ② and ③ are the three spots above; ④ is the empty area framed at the bottom right. Without numbers, the same request goes: “That folder in the Finder on the left… no, the one under src… make it look like that blue button, and put an Export button in the empty space at the bottom right…”</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ========== Details ========== -->
-<section class="section section-alt" id="details" aria-labelledby="details-title">
+<section class="section" id="details" aria-labelledby="details-title">
   <div class="container">
     <header class="section-head">
-      <h2 id="details-title">More</h2>
-      <p class="section-lede">None of this is needed to get started.</p>
+      <h2 id="details-title">Scroll wheel and shortcuts</h2>
     </header>
-    <div class="bento details">
-      <article class="card card-wide">
-        <div class="card-visual cut cut-map" role="img" aria-label="The layer map over a Finder window, six layers from the outside in: Window ledger, Split view, Scroll area, Row (selected), Text field components (under the pointer), Image">
+    <div class="looks">
+      <article>
+        <div class="cut cut-map" role="img" aria-label="The layer map over a Finder window, six layers from the outside in: Window ledger, Split view, Scroll area, Row (selected), Text field components (under the pointer), Image">
           <div class="desk">
             <div class="cut-in">
               <div class="win win-finder">
@@ -462,49 +408,35 @@ Ref · 2880×1800 px · com.apple.Safari “Invoices — Ledger” · 2026-10-26
             </div>
           </div>
         </div>
-        <h3>Scroll through layers, with a minimap</h3>
-        <p>When elements are stacked, scroll up for the parent, down for children and anything covered.</p>
+        <h3>Scroll to change layers</h3>
+        <p>When elements are stacked, scroll up for the parent, down for children and anything covered. The map beside the pointer shows which layer is selected.</p>
       </article>
-      <article class="card">
-        <div class="card-visual">
-          <div class="hover-card small">
-            <div class="hover-row"><span>Text field</span><em>Click a row to copy</em></div>
-            <div class="hover-row"><span>Name</span><b>components</b><i class="cp"></i></div>
-            <div class="hover-row on"><span>Path</span><code>/Users/<wbr>kai/<wbr>Projects/<wbr>ledger/<wbr>src/<wbr>components</code><i class="cp"></i></div>
-            <div class="hover-row"><span>App</span><code>com.apple.finder</code><i class="cp"></i></div>
+      <article>
+        <div class="cut cut-card" role="img" aria-label="The element card while Space is held: Text field, name components, path /Users/kai/Projects/ledger/src/components (under the pointer; a click copies it), size 82×17 pt, app com.apple.finder">
+          <div class="desk">
+            <div class="cut-in">
+              <div class="win win-finder">
+                <div class="fd-rows">
+                  <div class="fr"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i>public</span><span>9/28/26, 4:20 PM</span><span>--</span></div>
+                  <div class="fr"><span><i class="disc g i-disc open"></i><i class="gi i-folder"></i>src</span><span>Today, 9:40 AM</span><span>--</span></div>
+                  <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i>api</span><span>Yesterday, 10:14 PM</span><span>--</span></div>
+                  <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i><i class="pin fd-name">components<i class="mk mk-frame next"><b>1</b></i></i></span><span>Today, 9:40 AM</span><span>--</span></div>
+                  <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i>hooks</span><span>10/3/26, 2:02 PM</span><span>--</span></div>
+                  <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i>pages</span><span>Today, 9:12 AM</span><span>--</span></div>
+                  <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i>styles</span><span>9/30/26, 11:05 AM</span><span>--</span></div>
+                </div>
+              </div>
+              <div class="d-card held on" style="--names:2.8em"><b><em>Text field</em><small>Click a row to copy</small></b><span><i>Name</i><em>components</em><u></u></span><span class="on"><i>Path</i><em class="code">/Users/kai/Projects/ledger/src/components</em><u></u></span><span><i>Size</i><em class="code">82×17 pt</em><u></u></span><span><i>App</i><em class="code">com.apple.finder</em><u></u></span></div>
+            </div>
           </div>
         </div>
-        <h3>Hold Space, take one item</h3>
-        <p>Click a row in the card to copy just that item, with no screenshot.</p>
-      </article>
-      <article class="card">
-        <div class="card-visual">
-          <div class="tools"><span class="tool on"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.4 1.8l9.4 5.4-4 1.1 2.4 4.3-1.9 1.1-2.4-4.3-3 2.9z" fill="currentColor"/></svg><kbd>F</kbd></span><span class="tool"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 3.5l-9 9m0-6.2v6.2h6.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><kbd>A</kbd></span><span class="tool"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 13L8 3l4.5 10M5.3 9.4h5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><kbd>T</kbd></span></div>
-        </div>
-        <h3>Frames, arrows and text, one numbering</h3>
-        <p><kbd>F</kbd> <kbd>A</kbd> <kbd>T</kbd> switch tools; undo never renumbers.</p>
-      </article>
-      <article class="card">
-        <div class="card-visual">
-          <div class="send">
-            <ul class="send-list"><li class="cur">ChatGPT<kbd>⌘1</kbd></li><li class="on">Claude<kbd>⌘2</kbd></li><li>WorkBuddy<kbd>⌘3</kbd></li><li>QuickGPT<kbd>⌘4</kbd></li><li>Grok Bot<kbd>⌘5</kbd></li></ul>
-            <span class="send-btn">ChatGPT<i></i><b></b></span>
-          </div>
-        </div>
-        <h3>Send straight to an AI</h3>
-        <p><kbd>⌘1</kbd>–<kbd>⌘5</kbd>: ChatGPT, Claude, WorkBuddy, QuickGPT, Grok Bot.</p>
-      </article>
-      <article class="card">
-        <div class="card-visual">
-          <div class="keys"><span class="keycap">⌥⌘R</span><span class="keys-x">×2</span></div>
-        </div>
-        <h3>Press twice for just a screenshot</h3>
-        <p>No annotation view; the whole screen is copied right away.</p>
+        <h3>Hold Space to take one item</h3>
+        <p>Click a row in the card to copy that row alone, without a screenshot.</p>
       </article>
     </div>
 
-    <details class="fold" id="shortcuts">
-      <summary><h3>Shortcuts</h3><span class="fold-hint">All 12</span></summary>
+    <div class="side" id="shortcuts">
+      <h3>All shortcuts</h3>
       <div class="keys-table">
         <table>
           <tbody>
@@ -527,21 +459,22 @@ Ref · 2880×1800 px · com.apple.Safari “Invoices — Ledger” · 2026-10-26
           </tbody>
         </table>
       </div>
-    </details>
+    </div>
   </div>
 </section>
 
-<!-- ========== Install ========== -->
 <section class="section" id="install" aria-labelledby="install-title">
-  <div class="container">
+  <div class="container side">
+    <h2 id="install-title">Install</h2>
     <div class="install">
-      <div class="install-head">
-        <img src="../assets/img/icon-256.png" width="96" height="96" alt="" decoding="async">
-        <div>
-          <h2 id="install-title">Install</h2>
-          <p class="section-lede">Once installed it is just an icon in the menu bar; the first launch walks you through four permissions, and it updates itself.</p>
-        </div>
-      </div>
+      <p class="section-lede">Once installed, Ref is an icon in the menu bar. The first launch walks you through four permissions, and it updates itself after that.</p>
+      <ol class="install-steps">
+        <li>Download and open <span data-dmg-name>Ref-0.3.62.dmg</span>.</li>
+        <li>Drag Ref into Applications and open it from there. Run from inside the installer window, it can’t update.</li>
+        <li>Allow the four permissions when asked.</li>
+      </ol>
+      <a class="btn btn-primary" href="/download/Ref-0.3.62.dmg" data-download-dmg>Download <span data-dmg-name>Ref-0.3.62.dmg</span></a>
+      <p class="install-meta"><span data-dmg-size>7.4 MB</span> · macOS 26 or later · Apple silicon and Intel · Notarized by Apple · <a href="https://github.com/ddhjy/ref-releases/releases/latest" data-release-link>Release notes and checksums</a></p>
       <div class="privacy" id="privacy">
         <h3>Permissions &amp; privacy</h3>
         <dl class="perms">
@@ -550,48 +483,23 @@ Ref · 2880×1800 px · com.apple.Safari “Invoices — Ledger” · 2026-10-26
           <div><dt>Finder Automation</dt><dd>Reads a file’s full path.</dd></div>
           <div><dt>Browser Automation</dt><dd>Reads a web element’s URL, selector and styles.</dd></div>
         </dl>
-        <ul class="pledges">
-          <li>Captures the screen only at the moment you press the hotkey, never continuously.</li>
-          <li>Screenshots, legends and your notes never leave your Mac. Ref goes online only to check for updates once a day and to count, anonymously, how often it is opened.</li>
-        </ul>
-      </div>
-      <div class="install-ways">
-        <div class="way">
-          <h3>Download the installer</h3>
-          <ol class="way-steps">
-            <li>Download and open <span data-dmg-name>Ref-0.3.61.dmg</span>.</li>
-            <li>Drag Ref into Applications and open it from there. Don’t run it from inside the installer window — it can’t update from there.</li>
-            <li>Allow the four permissions when asked.</li>
-          </ol>
-          <a class="btn btn-primary" href="/download/Ref-0.3.61.dmg" data-download-dmg>
-            <svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 14.5v1A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-1"/></svg>
-            Download <span data-dmg-name>Ref-0.3.61.dmg</span>
-          </a>
-          <p class="way-meta"><span data-dmg-size>7.4 MB</span> · macOS 26 or later · Apple silicon and Intel · Notarized by Apple · <a href="https://github.com/ddhjy/ref-releases/releases/latest" data-release-link>Release notes and checksums</a></p>
-        </div>
+        <p>Ref captures the screen only at the moment you press the hotkey, never continuously. Screenshots, legends and your notes never leave your Mac. It goes online only to check for updates once a day and to count, anonymously, how often it is opened.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== FAQ ========== -->
-<section class="section section-alt" id="faq" aria-labelledby="faq-title">
-  <div class="container narrow">
-    <header class="section-head">
-      <h2 id="faq-title">FAQ</h2>
-    </header>
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="container side">
+    <h2 id="faq-title">FAQ</h2>
     <div class="faq">
-      <details>
-        <summary>Why four permissions? Does it record my screen or upload anything?</summary>
-        <p>Each permission does one job; see <a href="#privacy">Permissions &amp; privacy</a>. Ref captures only at the moment you press the hotkey and never uploads your screenshots or annotations.</p>
-      </details>
       <details>
         <summary>How do updates work?</summary>
         <p>Ref checks for a new version once a day and installs it on its own; to check right away, use the menu bar icon → Check for Updates….</p>
       </details>
       <details>
         <summary>How do I start it at login? How do I quit or uninstall it?</summary>
-        <p>Menu bar icon → “Settings…” → General → “Launch at login”. Quit: menu bar icon → “Quit Ref”. Uninstall: quit Ref, then drag it from Applications to the Trash; if you installed with Homebrew, run <code>brew uninstall --cask ref</code>.</p>
+        <p>Menu bar icon → “Settings…” → General → “Launch at login”. Quit: menu bar icon → “Quit Ref”. Uninstall: “Settings…” → General → “Uninstall…” at the bottom, which also removes its settings, History and system permissions; if you installed with Homebrew, run <code>brew uninstall --cask ref</code>.</p>
       </details>
       <details>
         <summary>Nothing happens when I press the hotkey</summary>
@@ -615,47 +523,15 @@ Ref · 2880×1800 px · com.apple.Safari “Invoices — Ledger” · 2026-10-26
 
 </main>
 
-<!-- ========== Footer ========== -->
 <footer class="site-footer">
-  <div class="footer-cta">
-    <div class="container">
-      <img src="../assets/img/icon-192.png" width="80" height="80" alt="" decoding="async" loading="lazy">
-      <h2>Next time you’d say “that button”,<br>press ⌥⌘R.</h2>
-      <p>Requires macOS 26 or later.</p>
-      <div class="cta">
-        <a class="btn btn-contrast btn-lg" href="/download/Ref-0.3.61.dmg" data-download-dmg>Download Ref for Mac</a>
-      </div>
-    </div>
-  </div>
-  <div class="container footer-grid">
-    <div class="footer-brand">
-      <a class="brand" href="./" aria-label="Ref home">
-        <img src="../assets/img/brand.svg" width="28" height="28" alt="" decoding="async" loading="lazy">
-        <span>Ref</span>
-      </a>
-      <p>One image that says exactly which one you mean.</p>
-    </div>
-    <nav aria-label="Product">
-      <h3>Product</h3>
-      <a href="/download/Ref-0.3.61.dmg" data-download-dmg>Download</a>
-      <a href="#install">Install</a>
-      <a href="https://github.com/ddhjy/ref-releases/releases">Changelog</a>
-      <a href="https://github.com/ddhjy/homebrew-tap" rel="noopener">Homebrew</a>
-    </nav>
-    <nav aria-label="Learn">
-      <h3>Learn</h3>
-      <a href="#faster">Faster</a>
-      <a href="#precise">More precise</a>
-      <a href="#details">More</a>
-      <a href="#shortcuts">Shortcuts</a>
-    </nav>
-    <nav aria-label="Support">
-      <h3>Support</h3>
-      <a href="#faq">FAQ</a>
-      <a href="https://github.com/ddhjy/ref-releases/issues" rel="noopener">Report an issue</a>
-    </nav>
-  </div>
   <div class="container">
+    <p class="footer-line">Next time you’d say “that button”, press ⌥⌘R.</p>
+    <nav aria-label="Footer">
+      <a href="/download/Ref-0.3.62.dmg" data-download-dmg>Download</a>
+      <a href="https://github.com/ddhjy/ref-releases/releases">Release notes</a>
+      <a href="https://github.com/ddhjy/homebrew-tap" rel="noopener">Homebrew</a>
+      <a href="https://github.com/ddhjy/ref-releases/issues" rel="noopener">Report a problem</a>
+    </nav>
     <div class="footer-bottom">
       <p>© 2026 ddhjy · Ref is a macOS menu bar tool. Its interface is available in English and Chinese.</p>
       <p class="footer-langs"><a href="../" lang="zh-Hans" hreflang="zh-Hans">中文</a><span aria-current="page">English</span></p>

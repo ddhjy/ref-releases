@@ -6,7 +6,7 @@
   const zh = document.documentElement.lang.toLowerCase().startsWith("zh");
   const t = zh
     ? { copied: "已复制", copyFailed: "复制失败，请手动选择命令", openMenu: "打开菜单", closeMenu: "关闭菜单" }
-    : { copied: "Copied", copyFailed: "Copy failed — select the command instead", openMenu: "Open menu", closeMenu: "Close menu" };
+    : { copied: "Copied", copyFailed: "Copy failed. Select the command instead.", openMenu: "Open menu", closeMenu: "Close menu" };
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const live = document.querySelector(".sr-live");
@@ -177,7 +177,7 @@
     /* The requests, as the legend already states them. */
     const line = (n) => demo.querySelector(`.ll[data-n="${n}"]`);
     const note = (n) => line(n).textContent.split("\n")[0].replace(/^[^①-⑨]*[①-⑨]\s*/, "");
-    const intent = line(0).textContent.slice(line(0).querySelector("em").textContent.length);
+    const intent = line(0).textContent.slice(line(0).querySelector("em").textContent.length).trim();
 
     const m1 = screen.querySelector('.mk-frame[data-n="1"]');
     const m2 = screen.querySelector('.mk-frame[data-n="2"]');
@@ -715,24 +715,13 @@ const cursor = el("span", "d-cursor", '<svg viewBox="0 0 23 23" aria-hidden="tru
     });
   }
 
-  /* A link into a folded block — the shortcuts under “More” — opens it on the way. */
-  const unfold = (id) => {
-    for (let node = id && document.getElementById(id); node; node = node.parentElement) {
-      if (node.tagName === "DETAILS") node.open = true;
-    }
-  };
-  const unfoldHash = () => unfold(decodeURIComponent(location.hash.slice(1)));
-  unfoldHash();
-  addEventListener("hashchange", unfoldHash);
-  /* In-page links: the block is opened first, then the page goes there in a fixed, short time
-     however far it is — the browser's own smooth scroll takes over a second across the page.
-     With reduced motion it simply arrives. */
+  /* In-page links: the page goes there in a fixed, short time however far it is — the browser's
+     own smooth scroll takes over a second across the page. With reduced motion it simply arrives. */
   let glide = 0;
   document.addEventListener("click", (e) => {
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
     const id = decodeURIComponent(a.getAttribute("href").slice(1));
-    unfold(id);
     const target = id && document.getElementById(id);
     if (!target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();

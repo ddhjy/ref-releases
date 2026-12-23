@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ref — AI 友好的截图标注 · macOS</title>
-<meta name="description" content="AI 友好的截图标注，住在 macOS 菜单栏里。更快：智能选框，一键选中。更准：自动编号，细节自动读出，整理成说明。粘贴给 Cursor、ChatGPT、Claude 就行。">
+<meta name="description" content="Ref 是 macOS 菜单栏里的截图标注工具。按 ⌥⌘R，点一下你要说的按钮、文件或代码行，编号、路径、源码位置和你的要求写进同一张图，粘贴给 Cursor、ChatGPT 或 Claude。">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161617">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Ref — AI 友好的截图标注">
-<meta property="og:description" content="更快：智能选框，一键选中。更准：自动编号，细节自动读出，整理成说明。粘贴给 Cursor、ChatGPT、Claude 就行。">
+<meta property="og:description" content="点一下就标好，每处一个编号，它是哪个文件、哪行代码也一并写进图里。粘贴给 Cursor、ChatGPT 或 Claude。">
 <meta property="og:url" content="https://ref.suixinapp.com/">
 <meta property="og:image" content="https://ref.suixinapp.com/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="Ref：截图上的编号标记和底部的标注说明">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ref — AI 友好的截图标注">
-<meta name="twitter:description" content="智能选框，一键选中；自动编号，细节自动读出，整理成说明。粘贴给 Cursor、ChatGPT、Claude 就行。">
+<meta name="twitter:description" content="点一下就标好，每处一个编号，它是哪个文件、哪行代码也一并写进图里。粘贴给 Cursor、ChatGPT 或 Claude。">
 <meta name="twitter:image" content="https://ref.suixinapp.com/assets/img/og.png">
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -49,7 +49,7 @@
   "operatingSystem": "macOS 26",
   "applicationCategory": "UtilitiesApplication",
   "description": "AI 友好的截图标注，住在 macOS 菜单栏里。按热键，点一下你想说的东西：Ref 自动贴住元素并编号，把你的要求、元素的路径和链接一起写进图里，放进剪贴板。",
-  "softwareVersion": "0.3.61",
+  "softwareVersion": "0.3.62",
   "downloadUrl": "https://github.com/ddhjy/ref-releases/releases/latest",
   "releaseNotes": "https://github.com/ddhjy/ref-releases/releases",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -69,14 +69,14 @@
       <span>Ref</span>
     </a>
     <nav class="nav-links" id="nav" aria-label="页面导航">
-      <a href="#faster">更快</a>
-      <a href="#precise">更准</a>
-      <a href="#details">更多</a>
+      <a href="#faster">标注</a>
+      <a href="#precise">图例</a>
+      <a href="#details">快捷键</a>
       <a href="#install">安装</a>
       <a href="#faq">问答</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-primary btn-sm" href="#install">下载</a>
+      <a class="btn btn-quiet btn-sm" href="#install">下载</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="打开菜单">
         <span></span><span></span>
       </button>
@@ -86,18 +86,18 @@
 
 <main id="main">
 
-<!-- ========== Hero ========== -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero-copy">
     <h1 id="hero-title"><span class="mark">AI 友好的</span><span class="nowrap">截图标注</span></h1>
-    <ul class="lede-2">
-      <li><a href="#faster"><b>更快</b><span>智能选框，一键选中</span></a></li>
-      <li><a href="#precise"><b>更准</b><span>自动编号，细节自动读出，整理成说明</span></a></li>
-    </ul>
+    <p class="hero-lede">按 <kbd>⌥⌘R</kbd>，点一下你要说的按钮、文件或代码行。Ref 给它编号，读出它的路径或源码位置，和你的要求写进同一张图，粘贴给 Cursor、ChatGPT 或 Claude。</p>
+    <div class="hero-get">
+      <a class="btn btn-primary" href="/download/Ref-0.3.62.dmg" data-download-dmg>下载 Ref</a>
+      <p>macOS 26 或更高 · Apple 芯片和 Intel</p>
+    </div>
     <p class="notice" data-old-macos hidden>你的 Mac 是 macOS <span data-macos-version></span>，Ref 需要 macOS 26。先到“系统设置 → 通用 → 软件更新”升级系统，再回来下载。</p>
     <p class="notice" data-not-mac hidden>Ref 是 Mac 应用，你现在用的设备看起来不是 Mac。把网址发到你的 Mac 上再下载：<button class="link-btn copy" type="button" data-copy="https://ref.suixinapp.com/"><span class="copy-idle">复制网址</span><span class="copy-done">已复制</span></button></p>
   </div>
-  <div class="container-wide">
+  <div class="container">
     <figure class="demo" aria-label="Ref 复制出来的一张图：截图上有六个编号标记，底部的标注说明逐条写明每个标记指的是什么">
       <div class="demo-frame">
       <div class="demo-screen" aria-hidden="true">
@@ -200,51 +200,63 @@
         <span class="mk mk-text" style="--x:77.1%;--y:78%" data-n="6"><b>6</b>文案：导出 CSV</span>
       </div>
 
-      <pre class="demo-legend" data-legend><span class="ll" data-n="0"><em>整体要求：</em>照 2 的样式在 4 加一个导出按钮，代码放到 1，iOS 端加在 3 旁边</span>
-<span class="ll" data-n="1">├─ <i class="lb" data-n="1">①</i> 新组件放这里
-<s>│  └─ 输入框 “components” · folder · ~/Projects/ledger/src/components ·
-│     com.apple.finder · 23%×25%</s></span>
-<span class="ll" data-n="2">├─ <i class="lb" data-n="2">②</i> 参考它的样式
-<s>│  └─ 按钮 “新建发票” · 93%×13%
-│     ↳ Toolbar @ src/components/Toolbar.tsx:18 · button.primary · 112×32
-│       13px Inter 600 #FFFFFF bg #0D44E8</s></span>
-<span class="ll" data-n="3">├─ <i class="lb" data-n="3">③</i> iOS 端加在它左边
-<s>│  └─ UIButton “新建” · com.apple.iphonesimulator · 44%×39%
-│     ↳ PillButton : UIButton · InvoiceListViewController.addButton ·
-│       (296, 62) 80×44 pt · 17pt SFProText-Semibold #FFFFFF bg #0D44E8 · 圆角 22</s></span>
-<span class="ll" data-n="4">├─ <i class="lb" data-n="4">④</i> 导出按钮放这里
-<s>│  └─ 区域 · 75%×71% – 95%×88%</s></span>
-<span class="ll" data-n="5">├─ <i class="lb" data-n="5">⑤</i> 右边和表格对齐
-<s>│  └─ 箭头 · 92%×66% 指向 96%×47%</s></span>
-<span class="ll" data-n="6">└─ <i class="lb" data-n="6">⑥</i> 文案：导出 CSV
-<s>   └─ 文字 · 77%×78%</s></span>
-<span class="ll sig" data-n="7">页面 · http://localhost:3100/invoices
+      <pre class="demo-legend" data-legend><span class="ll" data-n="0"><em>整体要求</em> 照 <i class="lb" data-n="2">2</i> 的样式在 <i class="lb" data-n="4">4</i> 加一个导出按钮，代码放到 <i class="lb" data-n="1">1</i>，iOS 端加在 <i class="lb" data-n="3">3</i> 旁边</span><span class="ll it" data-n="1"><i class="lb" data-n="1">①</i> 新组件放这里
+<s>输入框 “components” · folder · ~/Projects/ledger/src/components ·
+com.apple.finder · 23%×25%</s></span><span class="ll it" data-n="2"><i class="lb" data-n="2">②</i> 参考它的样式
+<s>按钮 “新建发票” · 93%×13%
+↳ Toolbar @ src/components/Toolbar.tsx:18 · button.primary · 112×32
+  13px Inter 600 #FFFFFF bg #0D44E8</s></span><span class="ll it" data-n="3"><i class="lb" data-n="3">③</i> iOS 端加在它左边
+<s>UIButton “新建” · com.apple.iphonesimulator · 44%×39%
+↳ PillButton : UIButton · InvoiceListViewController.addButton ·
+  (296, 62) 80×44 pt · 17pt SFProText-Semibold #FFFFFF bg #0D44E8 · 圆角 22</s></span><span class="ll it" data-n="4"><i class="lb" data-n="4">④</i> 导出按钮放这里
+<s>区域 · 75%×71% – 95%×88%</s></span><span class="ll it" data-n="5"><i class="lb" data-n="5">⑤</i> 右边和表格对齐
+<s>箭头 · 92%×66% 指向 96%×47%</s></span><span class="ll it last" data-n="6"><i class="lb" data-n="6">⑥</i> 文案：导出 CSV
+<s>文字 · 77%×78%</s></span><span class="ll sig" data-n="7">页面 · http://localhost:3100/invoices
 Ref · 2880×1800 px · com.apple.Safari “发票 — Ledger” · 2026-10-26 10:00</span></pre>
-      <!-- Notes on the picture, not part of it: the caption says the same in words. -->
-      <ul class="demo-guides" aria-hidden="true">
-        <li class="dg dg-num" style="--x:26.5cqw;--from:13cqw;--line:4"><span>编号</span><i></i>和图上的 <b>2</b> 是同一处</li>
-        <li class="dg dg-read" style="--x:51cqw;--line:5;--lines:3"><span>上下文</span><i></i>这三行是 Ref 自己读到的</li>
-      </ul>
       </div>
-      <figcaption class="demo-caption">复制出来的就是这一张。图上的 ①–⑥ 和下方说明里的 ①–⑥ 一一对应，AI 直接按编号看。</figcaption>
+      <figcaption class="demo-caption">复制出来的就是这张图。白字是你写的要求，灰字是 Ref 读到的。</figcaption>
     </figure>
   </div>
 </section>
 
-<!-- ========== Faster ========== -->
-<section class="section section-alt" id="faster" aria-labelledby="faster-title">
+<section class="section" id="faster" aria-labelledby="faster-title">
   <div class="container">
     <header class="section-head">
-      <h2 id="faster-title">更快</h2>
-      <p class="section-lede">智能选框：鼠标移过去，高亮自己贴住元素。一键选中：点一下就标好。</p>
+      <h2 id="faster-title">高亮自己贴住元素</h2>
+      <p class="section-lede">鼠标移到按钮、文件或一行文字上，高亮就贴住它的边。点下去，框好，编上号。</p>
     </header>
 
     <div class="vs2">
-      <figure class="vs2-item">
-        <figcaption>
-          <b>普通截图工具</b>
-          <ul class="chips"><li>选工具</li><li>拖框</li><li>对齐</li><li>换文字工具</li><li>打字</li></ul>
-        </figcaption>
+      <figure>
+        <div class="shot shot-web" aria-hidden="true">
+          <div class="desk">
+            <div class="win win-safari on">
+              <span class="tl"><i></i><i></i><i></i></span>
+              <span class="cap sf-side"><i class="g i-sidebar"></i><i class="g i-chevs"></i></span>
+              <span class="cap sf-nav"><i class="g i-back"></i><i class="sep"></i><i class="g i-fwd dim"></i></span>
+              <span class="cap sf-url"><i class="g i-pagemenu"></i><span>localhost:3100<em>/invoices</em></span><i class="g i-reload"></i></span>
+              <span class="cap sf-acts"><i class="g i-share"></i><i class="g i-plus"></i><i class="g i-tabs"></i></span>
+              <div class="pg">
+                <div class="pg-nav"><b>Ledger</b><span class="on">发票</span><span>客户</span><span>报表</span><span>设置</span><span class="pg-btn pin">新建发票<i class="mk mk-frame next"><b>3</b></i><span class="d-cursor" style="left:86%;top:60%"><svg viewBox="0 0 23 23"><path d="M11.5 1v21M1 11.5h21" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="square"/><path d="M11.5 1v21M1 11.5h21" fill="none" stroke="#000" stroke-width="1"/></svg></span></span></div>
+                <div class="pg-body">
+                  <div class="pg-h"><b class="pin">发票<i class="mk mk-frame"><b>1</b></i></b><small>本月 24 张 · 待收 ¥128,400</small></div>
+                  <div class="pg-table">
+                    <div class="pg-th"><span>编号</span><span>客户</span><span>金额</span><span>状态</span></div>
+                    <div class="pg-tr"><span>INV-0241</span><span>Northwind</span><span>¥12,800</span><span><i class="st paid">已收款</i></span></div>
+                    <div class="pg-tr"><span>INV-0240</span><span>Acme</span><span>¥9,600</span><span><i class="st">待收</i></span></div>
+                    <div class="pg-tr"><span>INV-0239</span><span><i class="pin">Globex<i class="mk mk-frame"><b>2</b></i></i></span><span>¥32,000</span><span><i class="st">待收</i></span></div>
+                    <div class="pg-tr"><span>INV-0238</span><span>Initech</span><span>¥4,500</span><span><i class="st paid">已收款</i></span></div>
+                    <div class="pg-tr"><span>INV-0237</span><span>Umbrella</span><span>¥18,200</span><span><i class="st late">逾期</i></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="d-card on" style="--names:3em"><b><em>按钮</em><small>按住空格可复制</small></b><span><i>名称</i><em>新建发票</em></span><span><i>组件</i><em class="code">Toolbar</em></span><span><i>源码</i><em class="code">src/components/Toolbar.tsx:18</em></span><span><i>选择器</i><em class="code">button.primary</em></span><span><i>尺寸</i><em class="code">112×32</em></span><span><i>字体</i><em class="code">13px Inter 600</em></span><span><i>颜色</i><em class="code">#FFFFFF</em></span><span><i>背景</i><em class="code">#0D44E8</em></span><span><i>页面</i><em class="code">http://localhost:3100/invoices</em></span><span><i>应用</i><em class="code">com.apple.Safari</em></span></div>
+          </div>
+        </div>
+        <figcaption><b>Ref</b>移过去，点一下</figcaption>
+      </figure>
+      <figure>
         <div class="shot shot-web" aria-hidden="true">
           <div class="desk">
             <div class="win win-safari on">
@@ -278,152 +290,86 @@ Ref · 2880×1800 px · com.apple.Safari “发票 — Ledger” · 2026-10-26 1
             </div>
           </div>
         </div>
-      </figure>
-
-      <figure class="vs2-item is-ref">
-        <figcaption>
-          <b>Ref</b>
-          <ul class="chips"><li>移过去</li><li>点一下</li></ul>
-        </figcaption>
-        <div class="shot shot-web" aria-hidden="true">
-          <div class="desk">
-            <div class="win win-safari on">
-              <span class="tl"><i></i><i></i><i></i></span>
-              <span class="cap sf-side"><i class="g i-sidebar"></i><i class="g i-chevs"></i></span>
-              <span class="cap sf-nav"><i class="g i-back"></i><i class="sep"></i><i class="g i-fwd dim"></i></span>
-              <span class="cap sf-url"><i class="g i-pagemenu"></i><span>localhost:3100<em>/invoices</em></span><i class="g i-reload"></i></span>
-              <span class="cap sf-acts"><i class="g i-share"></i><i class="g i-plus"></i><i class="g i-tabs"></i></span>
-              <div class="pg">
-                <div class="pg-nav"><b>Ledger</b><span class="on">发票</span><span>客户</span><span>报表</span><span>设置</span><span class="pg-btn pin">新建发票<i class="mk mk-frame next"><b>3</b></i><span class="d-cursor" style="left:86%;top:60%"><svg viewBox="0 0 23 23"><path d="M11.5 1v21M1 11.5h21" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="square"/><path d="M11.5 1v21M1 11.5h21" fill="none" stroke="#000" stroke-width="1"/></svg></span></span></div>
-                <div class="pg-body">
-                  <div class="pg-h"><b class="pin">发票<i class="mk mk-frame"><b>1</b></i></b><small>本月 24 张 · 待收 ¥128,400</small></div>
-                  <div class="pg-table">
-                    <div class="pg-th"><span>编号</span><span>客户</span><span>金额</span><span>状态</span></div>
-                    <div class="pg-tr"><span>INV-0241</span><span>Northwind</span><span>¥12,800</span><span><i class="st paid">已收款</i></span></div>
-                    <div class="pg-tr"><span>INV-0240</span><span>Acme</span><span>¥9,600</span><span><i class="st">待收</i></span></div>
-                    <div class="pg-tr"><span>INV-0239</span><span><i class="pin">Globex<i class="mk mk-frame"><b>2</b></i></i></span><span>¥32,000</span><span><i class="st">待收</i></span></div>
-                    <div class="pg-tr"><span>INV-0238</span><span>Initech</span><span>¥4,500</span><span><i class="st paid">已收款</i></span></div>
-                    <div class="pg-tr"><span>INV-0237</span><span>Umbrella</span><span>¥18,200</span><span><i class="st late">逾期</i></span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="d-card on" style="--names:3em"><b><em>按钮</em><small>按住空格可复制</small></b><span><i>名称</i><em>新建发票</em></span><span><i>组件</i><em class="code">Toolbar</em></span><span><i>源码</i><em class="code">src/components/Toolbar.tsx:18</em></span><span><i>选择器</i><em class="code">button.primary</em></span><span><i>尺寸</i><em class="code">112×32</em></span><span><i>字体</i><em class="code">13px Inter 600</em></span><span><i>颜色</i><em class="code">#FFFFFF</em></span><span><i>背景</i><em class="code">#0D44E8</em></span><span><i>页面</i><em class="code">http://localhost:3100/invoices</em></span><span><i>应用</i><em class="code">com.apple.Safari</em></span></div>
-          </div>
-        </div>
+        <figcaption><b>普通截图工具</b>选工具，拖框，对齐，再换文字工具打字</figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<!-- ========== More precise ========== -->
 <section class="section" id="precise" aria-labelledby="precise-title">
   <div class="container">
     <header class="section-head">
-      <h2 id="precise-title">更准</h2>
-      <p class="section-lede">每处自动编号。元素是什么、在哪个页面、路径和链接是什么，Ref 自动读出来，连同你写的提示按编号整理成说明，一起写进图里。</p>
+      <h2 id="precise-title">Ref 读到什么，图里就写什么</h2>
+      <p class="section-lede">每处标注一个编号。截图下面按编号列着你的要求，后面跟着 Ref 从那里读到的东西。</p>
     </header>
 
-    <div class="precise-grid">
-      <article class="pblock">
-        <h3>要求和它指的东西写在一起</h3>
-        <div class="bind" aria-hidden="true">
-          <div class="bind-col">
-            <div class="bind-crop crop-finder piece">
-              <div class="fr"><span><i class="disc g i-disc open"></i><i class="gi i-folder"></i>src</span><span>今天 09:40</span><span>--</span></div>
-              <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i>api</span><span>昨天 22:14</span><span>--</span></div>
-              <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i><i class="pin fd-name">components<i class="mk mk-frame"><b>1</b></i></i></span><span>今天 09:40</span><span>--</span></div>
-              <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i>hooks</span><span>2026/10/3 14:02</span><span>--</span></div>
+    <ul class="reads">
+      <li>
+        <div class="reads-app"><h3>访达</h3><p>完整路径</p></div>
+        <div class="crop crop-finder piece" aria-hidden="true">
+          <div class="fr"><span><i class="disc g i-disc open"></i><i class="gi i-folder"></i>src</span><span>今天 09:40</span><span>--</span></div>
+          <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i>api</span><span>昨天 22:14</span><span>--</span></div>
+          <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i><i class="pin fd-name">components<i class="mk mk-frame"><b>1</b></i></i></span><span>今天 09:40</span><span>--</span></div>
+          <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i>hooks</span><span>2026/10/3 14:02</span><span>--</span></div>
+        </div>
+        <pre class="reads-line"><b><i class="lb" data-n="1">①</i> 新组件放这里</b><s>folder · ~/Projects/ledger/src/components</s></pre>
+      </li>
+      <li>
+        <div class="reads-app"><h3>浏览器</h3><p>网址、选择器、组件名和源码位置</p></div>
+        <div class="crop crop-page piece" aria-hidden="true">
+          <div class="win win-safari on">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="cap sf-side"><i class="g i-sidebar"></i><i class="g i-chevs"></i></span>
+            <span class="cap sf-nav"><i class="g i-back"></i><i class="sep"></i><i class="g i-fwd dim"></i></span>
+            <span class="cap sf-url"><i class="g i-pagemenu"></i><span>localhost:3100<em>/invoices</em></span><i class="g i-reload"></i></span>
+            <span class="cap sf-acts"><i class="g i-share"></i><i class="g i-plus"></i><i class="g i-tabs"></i></span>
+            <div class="pg">
+              <div class="pg-nav"><b>Ledger</b><span class="on">发票</span><span>客户</span><span>报表</span><span>设置</span><span class="pg-btn pin">新建发票<i class="mk mk-frame"><b>2</b></i></span></div>
             </div>
-            <pre class="bind-line"><i class="lb" data-n="1">①</i> 新组件放这里
-<s>└─ folder · ~/Projects/ledger/src/components</s></pre>
           </div>
-          <div class="bind-col">
-            <div class="bind-crop crop-page piece">
-              <div class="win win-safari on">
-                <span class="tl"><i></i><i></i><i></i></span>
-                <span class="cap sf-side"><i class="g i-sidebar"></i><i class="g i-chevs"></i></span>
-                <span class="cap sf-nav"><i class="g i-back"></i><i class="sep"></i><i class="g i-fwd dim"></i></span>
-                <span class="cap sf-url"><i class="g i-pagemenu"></i><span>localhost:3100<em>/invoices</em></span><i class="g i-reload"></i></span>
-                <span class="cap sf-acts"><i class="g i-share"></i><i class="g i-plus"></i><i class="g i-tabs"></i></span>
-                <div class="pg">
-                  <div class="pg-nav"><b>Ledger</b><span class="on">发票</span><span>客户</span><span>报表</span><span>设置</span><span class="pg-btn pin">新建发票<i class="mk mk-frame"><b>2</b></i></span></div>
-                </div>
+        </div>
+        <pre class="reads-line"><b><i class="lb" data-n="2">②</i> 参考它的样式</b><s>按钮 “新建发票” · http://localhost:3100/invoices
+↳ Toolbar @ src/components/Toolbar.tsx:18 · button.primary</s></pre>
+      </li>
+      <li>
+        <div class="reads-app"><h3>iOS 模拟器</h3><p>控件类、frame、字体和颜色</p></div>
+        <div class="crop crop-ios piece" aria-hidden="true">
+          <div class="dev">
+            <i class="gi i-bezel"></i>
+            <div class="ios">
+              <div class="ios-status"><b>10:00</b><i class="ios-island"></i><span><i class="g i-cell"></i><i class="g i-wifi"></i><i class="g i-ibatt"></i></span></div>
+              <div class="ios-nav"><b>发票</b><span class="ios-btn">新建<i class="mk mk-frame"><b>3</b></i></span></div>
+              <p class="ios-sub">本月 24 张 · 待收 ¥128,400</p>
+              <div class="ios-list">
+                <div class="ios-cell"><b>Northwind</b><span>¥12,800</span><small>INV-0241</small><i class="st paid">已收款</i></div>
               </div>
             </div>
-            <pre class="bind-line"><i class="lb" data-n="2">②</i> 参考它的样式
-<s>└─ 按钮 · button.primary · Toolbar.tsx:18</s></pre>
           </div>
         </div>
-        <p class="pblock-note">图上的 ①、说明里的 ①，是同一处。AI 不用猜哪句话说的是哪个框。</p>
-      </article>
+        <pre class="reads-line"><b><i class="lb" data-n="3">③</i> iOS 端加在它左边</b><s>UIButton “新建”
+↳ PillButton · InvoiceListViewController.addButton · (296, 62) 80×44 pt · 17pt SFProText-Semibold</s></pre>
+      </li>
+    </ul>
+    <p class="reads-more">代码编辑器里读出文件路径和光标所在行，终端里读出光标所在行，其他 app 里读出控件类型和标题。</p>
 
-      <article class="pblock">
-        <h3>元素之间的关系，直接用编号说</h3>
-        <div class="relate">
-          <blockquote class="say say-before">
-            <span class="say-tag">普通截图</span>
-            <p>“把左边访达里<mark>那个文件夹</mark>……不是，是 <mark>src 下面那个</mark>……参考<mark>那个蓝色按钮</mark>的样式，在<mark>右下角空白处</mark>加个导出按钮，iOS 也加一个，就在<mark>那个新建旁边</mark>。”</p>
-          </blockquote>
-          <blockquote class="say say-after">
-            <span class="say-tag">Ref · 整体要求</span>
-            <p>照 <i class="lb" data-n="2">②</i> 的样式在 <i class="lb" data-n="4">④</i> 加一个导出按钮，代码放到 <i class="lb" data-n="1">①</i>，iOS 端加在 <i class="lb" data-n="3">③</i> 旁边。</p>
-          </blockquote>
-          <ul class="relate-key" aria-hidden="true">
-            <li><i class="lb" data-n="1">①</i>components</li>
-            <li><i class="lb" data-n="2">②</i>新建发票</li>
-            <li><i class="lb" data-n="3">③</i>新建</li>
-            <li><i class="lb" data-n="4">④</i>右下角区域</li>
-          </ul>
-        </div>
-        <p class="pblock-note">用编号来指示元素，可以有效降低认知负担，表达也更清晰。</p>
-      </article>
-
-      <article class="pblock pblock-wide">
-        <h3>不只是截图：路径、链接、控件详情一起带上</h3>
-        <ul class="ctx" aria-hidden="true">
-          <li>
-            <span class="ctx-el piece"><span class="fr"><span><i class="gi i-folder"></i><i class="pin fd-name">components<i class="mk mk-frame"><b>1</b></i></i></span></span></span>
-            <span class="ctx-arrow"><svg viewBox="0 0 24 24"><path d="M4 12h15m0 0-5-5m5 5-5 5"/></svg></span>
-            <pre class="ctx-info">folder · ~/Projects/ledger/src/components</pre>
-          </li>
-          <li>
-            <span class="ctx-el piece"><span class="pg-btn pin">新建发票<i class="mk mk-frame"><b>2</b></i></span></span>
-            <span class="ctx-arrow"><svg viewBox="0 0 24 24"><path d="M4 12h15m0 0-5-5m5 5-5 5"/></svg></span>
-            <pre class="ctx-info">按钮 · http://localhost:3100/invoices
-<s>↳ Toolbar @ src/components/Toolbar.tsx:18 · button.primary</s></pre>
-          </li>
-          <li>
-            <span class="ctx-el piece"><span class="pin ctx-ios"><span class="ios-btn">新建</span><i class="mk mk-frame"><b>3</b></i></span></span>
-            <span class="ctx-arrow"><svg viewBox="0 0 24 24"><path d="M4 12h15m0 0-5-5m5 5-5 5"/></svg></span>
-            <pre class="ctx-info">UIButton · PillButton · InvoiceListViewController.addButton
-<s>↳ (296, 62) 80×44 pt · 17pt SFProText-Semibold</s></pre>
-          </li>
-        </ul>
-        <p class="pblock-note">只有一个名字，AI 找不到那个文件夹；有了路径，它直接打开。</p>
-        <ul class="reads-row">
-          <li><img class="app-icon" src="assets/img/app-finder.svg" alt="" width="26" height="26"><b>访达</b><span>完整路径</span></li>
-          <li><img class="app-icon" src="assets/img/app-editor.svg" alt="" width="26" height="26"><b>代码编辑器</b><span>文件路径 · 光标所在行</span></li>
-          <li><img class="app-icon" src="assets/img/app-terminal.svg" alt="" width="26" height="26"><b>终端</b><span>光标所在行</span></li>
-          <li><img class="app-icon" src="assets/img/app-browser.svg" alt="" width="26" height="26"><b>浏览器</b><span>网址 · 选择器 · 组件名与源码位置</span></li>
-          <li><img class="app-icon" src="assets/img/app-simulator.svg" alt="" width="26" height="26"><b>iOS 模拟器</b><span>控件类 · frame · 字体和颜色</span></li>
-          <li><img class="app-icon" src="assets/img/app-other.svg" alt="" width="26" height="26"><b>其他 app</b><span>控件类型 · 标题</span></li>
-        </ul>
-      </article>
+    <div class="side ask">
+      <h3>要求里直接写编号</h3>
+      <div>
+        <blockquote>照 <i class="lb" data-n="2">2</i> 的样式在 <i class="lb" data-n="4">4</i> 加一个导出按钮，代码放到 <i class="lb" data-n="1">1</i>，iOS 端加在 <i class="lb" data-n="3">3</i> 旁边。</blockquote>
+        <p>①②③ 是上面三处，④ 是右下角框出来的那块空白。没有编号，同一句话要这么说：“把左边访达里那个文件夹……不是，是 src 下面那个……参考那个蓝色按钮的样式，在右下角空白处加个导出按钮……”</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ========== Details ========== -->
-<section class="section section-alt" id="details" aria-labelledby="details-title">
+<section class="section" id="details" aria-labelledby="details-title">
   <div class="container">
     <header class="section-head">
-      <h2 id="details-title">更多</h2>
-      <p class="section-lede">上手用不到这些，需要时再回来看。</p>
+      <h2 id="details-title">滚轮和快捷键</h2>
     </header>
-    <div class="bento details">
-      <article class="card card-wide">
-        <div class="card-visual cut cut-map" role="img" aria-label="访达窗口上的层级小地图，从外到里六层：窗口 ledger、分栏、滚动区域、行（当前选中）、输入框 components（鼠标所在）、图片">
+    <div class="looks">
+      <article>
+        <div class="cut cut-map" role="img" aria-label="访达窗口上的层级小地图，从外到里六层：窗口 ledger、分栏、滚动区域、行（当前选中）、输入框 components（鼠标所在）、图片">
           <div class="desk">
             <div class="cut-in">
               <div class="win win-finder">
@@ -462,49 +408,35 @@ Ref · 2880×1800 px · com.apple.Safari “发票 — Ledger” · 2026-10-26 1
             </div>
           </div>
         </div>
-        <h3>滚轮切层，小地图在旁</h3>
-        <p>元素叠在一起时，滚轮往上是父级，往下是子级和被挡住的元素。</p>
+        <h3>滚轮换层</h3>
+        <p>元素叠在一起时，往上滚是父级，往下滚是子级和被挡住的元素。指针旁的小地图会标出当前这一层。</p>
       </article>
-      <article class="card">
-        <div class="card-visual">
-          <div class="hover-card small">
-            <div class="hover-row"><span>输入框</span><em>点一行复制</em></div>
-            <div class="hover-row"><span>名称</span><b>components</b><i class="cp"></i></div>
-            <div class="hover-row on"><span>路径</span><code>/Users/<wbr>kai/<wbr>Projects/<wbr>ledger/<wbr>src/<wbr>components</code><i class="cp"></i></div>
-            <div class="hover-row"><span>应用</span><code>com.apple.finder</code><i class="cp"></i></div>
+      <article>
+        <div class="cut cut-card" role="img" aria-label="按住空格后的信息卡：输入框，名称 components，路径 /Users/kai/Projects/ledger/src/components（指针所在，点一下复制），尺寸 82×17 pt，应用 com.apple.finder">
+          <div class="desk">
+            <div class="cut-in">
+              <div class="win win-finder">
+                <div class="fd-rows">
+                  <div class="fr"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i>public</span><span>2026/9/28 16:20</span><span>--</span></div>
+                  <div class="fr"><span><i class="disc g i-disc open"></i><i class="gi i-folder"></i>src</span><span>今天 09:40</span><span>--</span></div>
+                  <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i>api</span><span>昨天 22:14</span><span>--</span></div>
+                  <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i><i class="pin fd-name">components<i class="mk mk-frame next"><b>1</b></i></i></span><span>今天 09:40</span><span>--</span></div>
+                  <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i>hooks</span><span>2026/10/3 14:02</span><span>--</span></div>
+                  <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i>pages</span><span>今天 09:12</span><span>--</span></div>
+                  <div class="fr sub"><span><i class="disc g i-disc"></i><i class="gi i-folder"></i>styles</span><span>2026/9/30 11:05</span><span>--</span></div>
+                </div>
+              </div>
+              <div class="d-card held on" style="--names:3em"><b><em>输入框</em><small>点按一行复制</small></b><span><i>名称</i><em>components</em><u></u></span><span class="on"><i>路径</i><em class="code">/Users/kai/Projects/ledger/src/components</em><u></u></span><span><i>尺寸</i><em class="code">82×17 pt</em><u></u></span><span><i>应用</i><em class="code">com.apple.finder</em><u></u></span></div>
+            </div>
           </div>
         </div>
-        <h3>按住空格，拿走一项</h3>
-        <p>点信息卡里的一行，只复制那一项，不截图。</p>
-      </article>
-      <article class="card">
-        <div class="card-visual">
-          <div class="tools"><span class="tool on"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.4 1.8l9.4 5.4-4 1.1 2.4 4.3-1.9 1.1-2.4-4.3-3 2.9z" fill="currentColor"/></svg><kbd>F</kbd></span><span class="tool"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 3.5l-9 9m0-6.2v6.2h6.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><kbd>A</kbd></span><span class="tool"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 13L8 3l4.5 10M5.3 9.4h5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><kbd>T</kbd></span></div>
-        </div>
-        <h3>框、箭头、文字，一套编号</h3>
-        <p><kbd>F</kbd> <kbd>A</kbd> <kbd>T</kbd> 切换工具，撤销不重排编号。</p>
-      </article>
-      <article class="card">
-        <div class="card-visual">
-          <div class="send">
-            <ul class="send-list"><li class="cur">ChatGPT<kbd>⌘1</kbd></li><li class="on">Claude<kbd>⌘2</kbd></li><li>WorkBuddy<kbd>⌘3</kbd></li><li>QuickGPT<kbd>⌘4</kbd></li><li>Grok Bot<kbd>⌘5</kbd></li></ul>
-            <span class="send-btn">ChatGPT<i></i><b></b></span>
-          </div>
-        </div>
-        <h3>直接发给 AI</h3>
-        <p><kbd>⌘1</kbd>–<kbd>⌘5</kbd>：ChatGPT、Claude、WorkBuddy、QuickGPT、Grok Bot。</p>
-      </article>
-      <article class="card">
-        <div class="card-visual">
-          <div class="keys"><span class="keycap">⌥⌘R</span><span class="keys-x">×2</span></div>
-        </div>
-        <h3>连按两次，只要截图</h3>
-        <p>不等标注界面，直接复制整屏。</p>
+        <h3>按住空格，只拿一项</h3>
+        <p>点信息卡里的一行，只复制那一行，不截图。</p>
       </article>
     </div>
 
-    <details class="fold" id="shortcuts">
-      <summary><h3>快捷键</h3><span class="fold-hint">全部 12 个</span></summary>
+    <div class="side" id="shortcuts">
+      <h3>全部快捷键</h3>
       <div class="keys-table">
         <table>
           <tbody>
@@ -527,21 +459,22 @@ Ref · 2880×1800 px · com.apple.Safari “发票 — Ledger” · 2026-10-26 1
           </tbody>
         </table>
       </div>
-    </details>
+    </div>
   </div>
 </section>
 
-<!-- ========== Install ========== -->
 <section class="section" id="install" aria-labelledby="install-title">
-  <div class="container">
+  <div class="container side">
+    <h2 id="install-title">安装</h2>
     <div class="install">
-      <div class="install-head">
-        <img src="assets/img/icon-256.png" width="96" height="96" alt="" decoding="async">
-        <div>
-          <h2 id="install-title">安装</h2>
-          <p class="section-lede">装好后只是菜单栏里的一个图标，第一次打开会带你允许四项权限，之后自己更新。</p>
-        </div>
-      </div>
+      <p class="section-lede">装好后只是菜单栏里的一个图标。第一次打开会带你允许四项权限，之后自己更新。</p>
+      <ol class="install-steps">
+        <li>下载并打开 <span data-dmg-name>Ref-0.3.62.dmg</span>。</li>
+        <li>把 Ref 拖进“应用程序”，从那里打开。别在安装包窗口里直接运行，那样装不上更新。</li>
+        <li>按提示允许四项权限。</li>
+      </ol>
+      <a class="btn btn-primary" href="/download/Ref-0.3.62.dmg" data-download-dmg>下载 <span data-dmg-name>Ref-0.3.62.dmg</span></a>
+      <p class="install-meta"><span data-dmg-size>7.4 MB</span> · macOS 26 或更高 · Apple 芯片和 Intel · 已经 Apple 公证 · <a href="https://github.com/ddhjy/ref-releases/releases/latest" data-release-link>更新说明与校验和</a></p>
       <div class="privacy" id="privacy">
         <h3>权限与隐私</h3>
         <dl class="perms">
@@ -550,48 +483,23 @@ Ref · 2880×1800 px · com.apple.Safari “发票 — Ledger” · 2026-10-26 1
           <div><dt>访达自动化</dt><dd>读取文件的完整路径。</dd></div>
           <div><dt>浏览器自动化</dt><dd>读取网页元素的网址、选择器和样式。</dd></div>
         </dl>
-        <ul class="pledges">
-          <li>只在按下热键的那一刻截图，不持续录屏。</li>
-          <li>截图、图例和你写的要求不会离开这台 Mac。联网只为每天查一次更新，以及统计匿名的打开次数。</li>
-        </ul>
-      </div>
-      <div class="install-ways">
-        <div class="way">
-          <h3>下载安装包</h3>
-          <ol class="way-steps">
-            <li>下载并打开 <span data-dmg-name>Ref-0.3.61.dmg</span>。</li>
-            <li>把 Ref 拖进“应用程序”，从那里打开。别在安装包窗口里直接运行，那样装不上更新。</li>
-            <li>按提示允许四项权限。</li>
-          </ol>
-          <a class="btn btn-primary" href="/download/Ref-0.3.61.dmg" data-download-dmg>
-            <svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 14.5v1A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-1"/></svg>
-            下载 <span data-dmg-name>Ref-0.3.61.dmg</span>
-          </a>
-          <p class="way-meta"><span data-dmg-size>7.4 MB</span> · macOS 26 或更高 · Apple 芯片和 Intel · 已经 Apple 公证 · <a href="https://github.com/ddhjy/ref-releases/releases/latest" data-release-link>更新说明与校验和</a></p>
-        </div>
+        <p>Ref 只在按下热键的那一刻截图，不持续录屏。截图、图例和你写的要求不会离开这台 Mac；联网只为每天查一次更新，以及统计匿名的打开次数。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== FAQ ========== -->
-<section class="section section-alt" id="faq" aria-labelledby="faq-title">
-  <div class="container narrow">
-    <header class="section-head">
-      <h2 id="faq-title">问答</h2>
-    </header>
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="container side">
+    <h2 id="faq-title">问答</h2>
     <div class="faq">
-      <details>
-        <summary>为什么要四项权限？会不会偷偷录屏或上传？</summary>
-        <p>每项权限只做一件事，见<a href="#privacy">权限与隐私</a>。只在按下热键那一刻截图，截图和标注内容都不上传。</p>
-      </details>
       <details>
         <summary>以后怎么更新？</summary>
         <p>每天自动检查一次新版本，有就自动下载安装；想立刻查，点菜单栏图标 → “检查更新…”。</p>
       </details>
       <details>
         <summary>怎么开机启动？怎么退出或卸载？</summary>
-        <p>菜单栏图标 → “设置…” → “通用”里打开“登录时启动”。退出：菜单栏图标 → “退出 Ref”。卸载：退出后把“应用程序”里的 Ref 拖到废纸篓；Homebrew 装的执行 <code>brew uninstall --cask ref</code>。</p>
+        <p>菜单栏图标 → “设置…” → “通用”里打开“登录时启动”。退出：菜单栏图标 → “退出 Ref”。卸载：“设置…” → “通用”最下面点“卸载…”，设置、历史记录和系统里的权限会一起清掉；Homebrew 装的执行 <code>brew uninstall --cask ref</code>。</p>
       </details>
       <details>
         <summary>按热键没反应？</summary>
@@ -615,47 +523,15 @@ Ref · 2880×1800 px · com.apple.Safari “发票 — Ledger” · 2026-10-26 1
 
 </main>
 
-<!-- ========== Footer ========== -->
 <footer class="site-footer">
-  <div class="footer-cta">
-    <div class="container">
-      <img src="assets/img/icon-192.png" width="80" height="80" alt="" decoding="async" loading="lazy">
-      <h2>下次要说“那个按钮”时，<br>按 ⌥⌘R。</h2>
-      <p>需要 macOS 26 或更高版本。</p>
-      <div class="cta">
-        <a class="btn btn-contrast btn-lg" href="/download/Ref-0.3.61.dmg" data-download-dmg>下载 Ref for Mac</a>
-      </div>
-    </div>
-  </div>
-  <div class="container footer-grid">
-    <div class="footer-brand">
-      <a class="brand" href="./" aria-label="Ref 首页">
-        <img src="assets/img/brand.svg" width="28" height="28" alt="" decoding="async" loading="lazy">
-        <span>Ref</span>
-      </a>
-      <p>一张图说清“我说的是哪个”。</p>
-    </div>
-    <nav aria-label="产品">
-      <h3>产品</h3>
-      <a href="/download/Ref-0.3.61.dmg" data-download-dmg>下载</a>
-      <a href="#install">安装</a>
+  <div class="container">
+    <p class="footer-line">下次要说“那个按钮”时，按 ⌥⌘R。</p>
+    <nav aria-label="页脚">
+      <a href="/download/Ref-0.3.62.dmg" data-download-dmg>下载</a>
       <a href="https://github.com/ddhjy/ref-releases/releases">更新日志</a>
       <a href="https://github.com/ddhjy/homebrew-tap" rel="noopener">Homebrew</a>
-    </nav>
-    <nav aria-label="了解">
-      <h3>了解</h3>
-      <a href="#faster">更快</a>
-      <a href="#precise">更准</a>
-      <a href="#details">更多</a>
-      <a href="#shortcuts">快捷键</a>
-    </nav>
-    <nav aria-label="支持">
-      <h3>支持</h3>
-      <a href="#faq">问答</a>
       <a href="https://github.com/ddhjy/ref-releases/issues" rel="noopener">问题反馈</a>
     </nav>
-  </div>
-  <div class="container">
     <div class="footer-bottom">
       <p>© 2026 ddhjy · Ref 是 macOS 菜单栏工具，界面支持中文和英文。</p>
       <p class="footer-langs"><span aria-current="page">中文</span><a href="en/" lang="en" hreflang="en">English</a></p>
